@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found - Kollimarla Jagadeep</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var isDark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (isDark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" id="nf-brand-mark" aria-hidden="true">KJ</span>
+        <span class="brand-name" id="nf-brand-name">Kollimarla Jagadeep</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+        <a class="btn btn-primary btn-sm" id="nf-resume-link" href="/resume.html">Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="not-found-wrap">
+    <section class="card not-found-card" aria-labelledby="not-found-title">
+      <div class="not-found-code" id="nf-code">404</div>
+      <h1 id="not-found-title" class="section-title" style="margin-bottom: 0.6rem;">Page not found</h1>
+      <p class="section-subtitle" id="nf-message" style="margin: 0 auto 1.5rem;">
+        The page you are looking for does not exist or may have moved.
+      </p>
+      <a class="btn btn-primary" id="nf-back" href="/">Back to home</a>
+    </section>
+  </main>
+
+  <script src="/content/content.js"></script>
+  <script src="/assets/js/common.js"></script>
+  <script>
+    (function () {
+      if (window.PORTFOLIO_COMMON) {
+        window.PORTFOLIO_COMMON.bindThemeToggle(document.getElementById("theme-toggle"));
+      }
+      var data = window.SITE_CONTENT;
+      if (!data) return;
+      var setText = function (id, value) {
+        var el = document.getElementById(id);
+        if (el && value) el.textContent = value;
+      };
+      if (data.profile) {
+        setText("nf-brand-mark", data.profile.initials);
+        setText("nf-brand-name", data.profile.name);
+      }
+      if (data.ui) {
+        setText("nf-resume-link", data.ui.heroCtaResume);
+      }
+      if (data.notFound) {
+        setText("nf-code", data.notFound.code);
+        setText("not-found-title", data.notFound.title);
+        setText("nf-message", data.notFound.message);
+        setText("nf-back", data.notFound.backLabel);
+        if (data.profile && data.profile.name && data.notFound.title) {
+          document.title = data.notFound.title + " - " + data.profile.name;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
