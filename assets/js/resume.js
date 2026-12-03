@@ -14,9 +14,9 @@
   function fitContactLine() {
     var line = document.getElementById("r-contact-line");
     if (!line || global.innerWidth <= 820) return;
-    var size = 7.9;
+    var size = 7.4;
     line.style.fontSize = size + "pt";
-    while (line.scrollWidth > line.clientWidth + 1 && size > 6.2) {
+    while (line.scrollWidth > line.clientWidth - 4 && size > 6.0) {
       size = Math.round((size - 0.2) * 10) / 10;
       line.style.fontSize = size + "pt";
     }
@@ -27,19 +27,26 @@
     var contentEl = document.getElementById("resume-content");
     if (!sheet || !contentEl || global.innerWidth <= 820) return;
 
-    sheet.style.fontSize = "8.8pt";
-    contentEl.style.transform = "";
-    contentEl.style.width = "";
+    sheet.style.fontSize = "";
+    sheet.style.lineHeight = "";
+    contentEl.style.zoom = "";
 
-    // 277mm printable height (297mm A4 - 2*10mm page margins) converted via sheet width ratio
-    var pxPerMm = sheet.clientWidth / 210;
-    var maxContentHeight = 277 * pxPerMm;
-    var actualHeight = contentEl.scrollHeight;
+    // Keep inside A4 (277mm) and Letter (259.4mm) printable heights while filling the page
+    var pxPerMm = sheet.getBoundingClientRect().width / 210;
+    var maxContentHeight = 258 * pxPerMm;
+    var size = parseFloat(global.getComputedStyle(sheet).fontSize) * 0.75 || 8.4;
+    var lh = 1.3;
 
-    if (actualHeight > maxContentHeight) {
-      var scale = Math.max(0.84, Math.floor((maxContentHeight / actualHeight) * 1000) / 1000);
-      contentEl.style.transform = "scale(" + scale + ")";
-      contentEl.style.width = (100 / scale) + "%";
+    while (contentEl.scrollHeight > maxContentHeight && size > 7.4) {
+      size = Math.round((size - 0.2) * 10) / 10;
+      lh = Math.max(1.2, Math.round((lh - 0.02) * 100) / 100);
+      sheet.style.fontSize = size + "pt";
+      sheet.style.lineHeight = String(lh);
+    }
+
+    if (contentEl.scrollHeight > maxContentHeight) {
+      var scale = Math.max(0.84, Math.floor((maxContentHeight / contentEl.scrollHeight) * 1000) / 1000);
+      contentEl.style.zoom = String(scale);
     }
   }
 
@@ -178,6 +185,15 @@
                 '" target="_blank" rel="noopener noreferrer">' +
                 C.svgIcon("github", "", 11) +
                 "<span>" + C.escapeHtml(shortUrl(proj.codeUrl)) + "</span></a>"
+            );
+          }
+          if (proj.apkUrl) {
+            links.push(
+              '<a class="r-inline-link" href="' +
+                C.escapeHtml(proj.apkUrl) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                C.svgIcon("download", "", 11) +
+                "<span>" + C.escapeHtml(u.resumeApkLabel || "Android APK") + "</span></a>"
             );
           }
           if (proj.videoUrl) {

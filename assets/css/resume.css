@@ -25,7 +25,7 @@ body {
   background: var(--resume-bg);
   color: var(--resume-text);
   font-family: var(--font-sans);
-  line-height: 1.38;
+  line-height: 1.3;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -112,11 +112,11 @@ a:hover {
   background: var(--resume-paper);
   padding: 10mm 11mm;
   box-shadow: 0 12px 35px rgba(15, 23, 42, 0.18);
-  font-size: 8.8pt;
+  font-size: 8.4pt;
 }
 
 .resume-content {
-  transform-origin: top left;
+  width: 100%;
 }
 
 /* Header */
@@ -146,8 +146,8 @@ a:hover {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6pt;
-  font-size: 7.9pt;
+  gap: 4pt;
+  font-size: 7.4pt;
   color: var(--resume-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -168,7 +168,7 @@ a:hover {
 
 /* Sections */
 .r-section {
-  margin-bottom: 6pt;
+  margin-bottom: 4.5pt;
 }
 
 .r-section:last-child {
@@ -183,7 +183,7 @@ a:hover {
   letter-spacing: 0.07em;
   color: var(--resume-accent);
   border-bottom: 0.6pt solid var(--resume-border);
-  padding-bottom: 1.5pt;
+  padding-bottom: 1.4pt;
 }
 
 .r-summary {
@@ -208,7 +208,7 @@ a:hover {
 
 /* Experience */
 .r-job {
-  margin-bottom: 5pt;
+  margin-bottom: 3.8pt;
 }
 
 .r-job:last-child {
@@ -247,12 +247,12 @@ a:hover {
 }
 
 .r-bullets {
-  margin: 1.5pt 0 0;
+  margin: 1.2pt 0 0;
   padding-left: 11pt;
 }
 
 .r-bullets li {
-  margin-bottom: 1.2pt;
+  margin-bottom: 0.9pt;
 }
 
 /* Two-column sections */
@@ -369,6 +369,7 @@ a:hover {
 @media print {
   html,
   body {
+    height: auto;
     background: #FFFFFF;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -380,13 +381,23 @@ a:hover {
 
   .resume-stage {
     padding: 0;
+    margin: 0;
   }
 
   .resume-sheet {
     width: 100%;
-    min-height: auto;
+    min-height: 0;
+    height: auto;
     margin: 0;
     padding: 0;
     box-shadow: none;
+    font-size: 8.4pt;
+    line-height: 1.3;
+  }
+
+  .r-header,
+  .r-two-col {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

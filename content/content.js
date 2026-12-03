@@ -289,6 +289,7 @@ window.SITE_CONTENT = {
         ],
         tech: ["Flutter", "Dart", "Material 3"],
         codeUrl: "https://github.com/tejajagadeep/purchase-tracker",
+        apkUrl: "https://drive.google.com/file/d/1amzepUWPc390H6poq0ZZ-0IJFhlZYPQh/view?usp=sharing",
         demoUrl: "",
         videoUrl: "",
         resumeInclude: true
@@ -528,6 +529,7 @@ window.SITE_CONTENT = {
     caseResultLabel: "Result",
     caseArticleLabel: "Read the full story",
     projectCodeLabel: "Code",
+    projectApkLabel: "Download APK",
     projectDemoLabel: "Demo",
     projectVideoLabel: "Video",
     learningLabMoreLabel: "More on GitHub",
@@ -551,9 +553,11 @@ window.SITE_CONTENT = {
     resumeExperienceHeading: "Experience",
     resumeProjectsHeading: "Projects",
     resumeTechLabel: "Tech:",
+    resumeApkLabel: "Android APK",
     resumeVideoDemoLabel: "Video demo",
     resumeCertsHeading: "Certifications",
     resumeInProgressLabel: "In progress:",
-    resumeAchEduHeading: "Achievements & Education"
+    resumeAchEduHeading: "Achievements & Education",
+    backToTopLabel: "Back to top"
   }
 };

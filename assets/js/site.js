@@ -24,6 +24,21 @@
     storiesToggle: "Stories"
   };
 
+  var SKILL_ICONS = {
+    "Backend": "server",
+    "Frontend": "layers",
+    "Data": "database",
+    "Cloud & DevOps": "cloud",
+    "Automation": "zap",
+    "Testing & practices": "checkCircle"
+  };
+
+  var state = {
+    navObserver: null,
+    revealObserver: null,
+    globalListenersBound: false
+  };
+
   function padTwo(n) {
     return n < 10 ? "0" + n : String(n);
   }
@@ -31,6 +46,13 @@
   function uiLabel(content, key, fallback) {
     var u = content && content.ui;
     return u && u[key] ? u[key] : fallback;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(
+      global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
   }
 
   function isCoreSkill(label, coreList) {
@@ -107,6 +129,17 @@
       .join("");
   }
 
+  function renderActionButton(href, icon, label, isExternal, variant) {
+    var cls = variant === "primary" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+    var attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return (
+      '<a class="' + cls + '" href="' + C.escapeHtml(href) + '"' + attrs + ">" +
+      (icon ? C.svgIcon(icon, "", 15) : "") +
+      "<span>" + C.escapeHtml(label) + "</span>" +
+      "</a>"
+    );
+  }
+
   function getActiveSections(config, content) {
     var order = Array.isArray(config.sectionOrder) ? config.sectionOrder : [];
     var toggleMap = {
@@ -169,7 +202,7 @@
       .join("");
 
     return (
-      '<header class="site-header">' +
+      '<header class="site-header" id="site-header">' +
       '<div class="container header-inner">' +
       '<a class="brand" href="#top">' +
       '<span class="brand-mark" aria-hidden="true">' + C.escapeHtml(profile.initials || C.getInitials(profile.name)) + "</span>" +
@@ -194,6 +227,7 @@
       navLinks +
       "</nav>" +
       "</div>" +
+      '<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>' +
       "</header>"
     );
   }
@@ -216,12 +250,17 @@
 
     return (
       '<section class="hero" id="top">' +
+      '<div class="hero-backdrop" aria-hidden="true">' +
+      '<div class="hero-grid-lines"></div>' +
+      '<div class="hero-glow hero-glow-a"></div>' +
+      '<div class="hero-glow hero-glow-b"></div>' +
+      "</div>" +
       '<div class="container hero-grid">' +
       "<div>" +
-      '<p class="hero-eyebrow">' + C.escapeHtml(profile.eyebrow || "Hi, I am") + "</p>" +
-      '<h1 class="hero-title">' + C.escapeHtml(profile.name) + "</h1>" +
-      '<p class="hero-headline">' + C.escapeHtml(profile.headline) + "</p>" +
-      '<div class="hero-meta">' +
+      '<p class="hero-eyebrow hero-stagger hero-stagger-1">' + C.escapeHtml(profile.eyebrow || "Hi, I am") + "</p>" +
+      '<h1 class="hero-title hero-stagger hero-stagger-2">' + C.escapeHtml(profile.name) + "</h1>" +
+      '<p class="hero-headline hero-stagger hero-stagger-3">' + C.escapeHtml(profile.headline) + "</p>" +
+      '<div class="hero-meta hero-stagger hero-stagger-3">' +
       '<span class="hero-meta-item">' +
       C.svgIcon("briefcase", "", 17) +
       "<span>" + C.escapeHtml(profile.title) + " at " + C.escapeHtml(profile.employer) + "</span>" +
@@ -231,17 +270,20 @@
       "<span>" + C.escapeHtml(profile.location) + "</span>" +
       "</span>" +
       "</div>" +
-      '<div class="hero-cta-row">' +
-      '<a class="btn btn-primary" href="' + C.escapeHtml(workHref) + '">' + C.escapeHtml(uiLabel(content, "heroCtaWork", "View my work")) + "</a>" +
+      '<div class="hero-cta-row hero-stagger hero-stagger-4">' +
+      '<a class="btn btn-primary" href="' + C.escapeHtml(workHref) + '">' +
+      "<span>" + C.escapeHtml(uiLabel(content, "heroCtaWork", "View my work")) + "</span>" +
+      C.svgIcon("arrowRight", "", 16) +
+      "</a>" +
       '<a class="btn btn-secondary" href="resume.html">' + C.svgIcon("fileText", "", 16) + "<span>" + C.escapeHtml(uiLabel(content, "heroCtaResume", "Resume")) + "</span></a>" +
       '<a class="btn btn-secondary" href="#contact">' + C.escapeHtml(uiLabel(content, "heroCtaContact", "Contact")) + "</a>" +
       "</div>" +
-      '<div class="hero-social-row">' +
+      '<div class="hero-social-row hero-stagger hero-stagger-5">' +
       renderSocialLinks(profile) +
       "</div>" +
       "</div>" +
-      '<div class="hero-media">' +
-      '<div class="avatar-frame">' + mediaInner + "</div>" +
+      '<div class="hero-media hero-stagger-media">' +
+      '<div class="avatar-ring"><div class="avatar-frame">' + mediaInner + "</div></div>" +
       freelanceBadge +
       "</div>" +
       "</div>" +
@@ -262,7 +304,7 @@
       stats
         .map(function (stat) {
           return (
-            '<div class="impact-card">' +
+            '<div class="impact-card card-interactive" data-reveal>' +
             '<div class="impact-value">' + C.formatText(stat.value, careerStart) + "</div>" +
             '<div class="impact-label">' + C.formatText(stat.label, careerStart) + "</div>" +
             "</div>"
@@ -283,8 +325,11 @@
 
     var headHtml = meta.hideHeader
       ? ""
-      : '<div class="section-head">' +
+      : '<div class="section-head" data-reveal>' +
+        '<div class="section-eyebrow-row">' +
         '<span class="section-eyebrow">' + C.escapeHtml(meta.eyebrow) + "</span>" +
+        '<span class="section-rule" aria-hidden="true"></span>' +
+        "</div>" +
         '<h2 class="section-title">' + C.escapeHtml(meta.title) + "</h2>" +
         subtitleHtml +
         "</div>";
@@ -315,7 +360,7 @@
       .join("");
 
     var aside =
-      '<aside class="card">' +
+      '<aside class="card card-interactive about-aside" data-reveal>' +
       '<div class="about-aside-block">' +
       '<h3 class="about-aside-label">' + C.escapeHtml(uiLabel(content, "aboutAimingLabel", "What I am aiming for")) + "</h3>" +
       '<ul class="about-aside-list">' + aimingList + "</ul>" +
@@ -332,7 +377,7 @@
 
     return sectionWrapper(
       { id: sec.id, eyebrow: sec.eyebrow, title: about.title || "About", subtitle: about.subtitle, alt: sec.alt },
-      '<div class="about-grid"><div class="about-copy">' + paragraphs + "</div>" + aside + "</div>"
+      '<div class="about-grid"><div class="about-copy" data-reveal>' + paragraphs + "</div>" + aside + "</div>"
     );
   }
 
@@ -341,9 +386,13 @@
     var groups = C.visibleItems(skills.groups);
     var cards = groups
       .map(function (group) {
+        var iconName = group.icon || SKILL_ICONS[group.name] || "code";
         return (
-          '<article class="card">' +
+          '<article class="card card-interactive" data-reveal>' +
+          '<div class="skill-group-head">' +
+          '<span class="skill-group-icon" aria-hidden="true">' + C.svgIcon(iconName, "", 17) + "</span>" +
           '<h3 class="skill-group-title">' + C.escapeHtml(group.name) + "</h3>" +
+          "</div>" +
           renderChips(group.items, skills.core) +
           "</article>"
         );
@@ -374,6 +423,7 @@
 
         var dateRange = C.formatMonthYear(job.start) + " - " + C.formatMonthYear(job.end);
         var duration = C.formatDuration(job.start, job.end);
+        var dotCls = !job.end || job.end === "Present" ? "timeline-dot timeline-dot-active" : "timeline-dot";
         var contextHtml = job.context
           ? '<p class="exp-context">' + C.escapeHtml(job.context) + "</p>"
           : "";
@@ -388,8 +438,8 @@
           : "";
 
         return (
-          '<article class="timeline-item card exp-card" data-exp-card="' + idx + '">' +
-          '<span class="timeline-dot" aria-hidden="true"></span>' +
+          '<article class="timeline-item card card-interactive exp-card" data-exp-card="' + idx + '" data-reveal>' +
+          '<span class="' + dotCls + '" aria-hidden="true"></span>' +
           '<div class="exp-header">' +
           "<div>" +
           '<h3 class="exp-role">' + C.escapeHtml(job.role) + "</h3>" +
@@ -422,20 +472,17 @@
     var cs = content.caseStudies;
     var items = C.visibleItems(cs.items);
     var cards = items
-      .map(function (item) {
+      .map(function (item, idx) {
         var linkHtml = item.articleUrl
-          ? '<a class="btn btn-secondary btn-sm" href="' +
-            C.escapeHtml(item.articleUrl) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            C.escapeHtml(uiLabel(content, "caseArticleLabel", "Read the full story")) +
-            " " +
-            C.svgIcon("external", "", 15) +
-            "</a>"
+          ? renderActionButton(item.articleUrl, "external", uiLabel(content, "caseArticleLabel", "Read the full story"), true)
           : "";
 
         return (
-          '<article class="card case-card">' +
-          '<div><span class="badge">' + C.escapeHtml(uiLabel(content, "caseStudyBadge", "Case study")) + "</span></div>" +
+          '<article class="card card-interactive case-card" data-reveal>' +
+          '<div class="case-top">' +
+          '<span class="badge">' + C.escapeHtml(uiLabel(content, "caseStudyBadge", "Case study")) + "</span>" +
+          '<span class="case-index">' + padTwo(idx + 1) + "</span>" +
+          "</div>" +
           '<h3 class="case-title">' + C.escapeHtml(item.title) + "</h3>" +
           '<div><p class="case-block-label">' + C.escapeHtml(uiLabel(content, "caseProblemLabel", "Problem")) + '</p><p class="case-block-text">' + C.escapeHtml(item.problem) + "</p></div>" +
           '<div><p class="case-block-label">' + C.escapeHtml(uiLabel(content, "caseApproachLabel", "Approach")) + '</p><p class="case-block-text">' + C.escapeHtml(item.approach) + "</p></div>" +
@@ -463,9 +510,9 @@
     var cards = articles
       .map(function (art) {
         return (
-          '<a class="card writing-card" href="' +
+          '<a class="card card-interactive writing-card" href="' +
           C.escapeHtml(art.url || "#") +
-          '" target="_blank" rel="noopener noreferrer">' +
+          '" target="_blank" rel="noopener noreferrer" data-reveal>' +
           '<div><span class="badge">' + C.escapeHtml(art.platform || "Article") + "</span></div>" +
           '<h3 class="case-title">' + C.escapeHtml(art.title) + "</h3>" +
           (art.date ? '<span class="writing-date">' + C.escapeHtml(art.date) + "</span>" : "") +
@@ -486,54 +533,41 @@
 
     var featuredHtml = featured
       .map(function (item) {
-        var mediaHtml = item.image
+        var mediaInner = item.image
           ? '<img src="' + C.escapeHtml(item.image) + '" alt="' + C.escapeHtml(item.name) + '">'
-          : '<span class="project-initials">' + C.escapeHtml(C.getInitials(item.name)) + "</span>";
+          : '<div class="project-visual-badge">' +
+            '<span class="project-visual-icon" aria-hidden="true">' + C.svgIcon("code", "", 22) + "</span>" +
+            '<span class="project-initials">' + C.escapeHtml(C.getInitials(item.name)) + "</span>" +
+            "</div>";
 
         var visibleHighlights = C.visibleTexts(item.highlights);
-        var highlightsHtml =
-          visibleHighlights.length
-            ? '<ul class="project-highlights">' +
-              visibleHighlights
-                .map(function (h) {
-                  return "<li>" + C.escapeHtml(h) + "</li>";
-                })
-                .join("") +
-              "</ul>"
-            : "";
+        var highlightsHtml = visibleHighlights.length
+          ? '<ul class="project-highlights">' +
+            visibleHighlights
+              .map(function (h) {
+                return "<li>" + C.escapeHtml(h) + "</li>";
+              })
+              .join("") +
+            "</ul>"
+          : "";
 
         var buttons = [];
         if (item.codeUrl) {
-          buttons.push(
-            '<a class="btn btn-secondary btn-sm" href="' +
-              C.escapeHtml(item.codeUrl) +
-              '" target="_blank" rel="noopener noreferrer">' +
-              C.svgIcon("code", "", 15) +
-              "<span>" + C.escapeHtml(uiLabel(content, "projectCodeLabel", "Code")) + "</span></a>"
-          );
+          buttons.push(renderActionButton(item.codeUrl, "code", uiLabel(content, "projectCodeLabel", "Code"), true));
+        }
+        if (item.apkUrl) {
+          buttons.push(renderActionButton(item.apkUrl, "download", uiLabel(content, "projectApkLabel", "Download APK"), true));
         }
         if (item.demoUrl) {
-          buttons.push(
-            '<a class="btn btn-secondary btn-sm" href="' +
-              C.escapeHtml(item.demoUrl) +
-              '" target="_blank" rel="noopener noreferrer">' +
-              C.svgIcon("external", "", 15) +
-              "<span>" + C.escapeHtml(uiLabel(content, "projectDemoLabel", "Demo")) + "</span></a>"
-          );
+          buttons.push(renderActionButton(item.demoUrl, "external", uiLabel(content, "projectDemoLabel", "Demo"), true));
         }
         if (item.videoUrl) {
-          buttons.push(
-            '<a class="btn btn-secondary btn-sm" href="' +
-              C.escapeHtml(item.videoUrl) +
-              '" target="_blank" rel="noopener noreferrer">' +
-              C.svgIcon("play", "", 15) +
-              "<span>" + C.escapeHtml(uiLabel(content, "projectVideoLabel", "Video")) + "</span></a>"
-          );
+          buttons.push(renderActionButton(item.videoUrl, "play", uiLabel(content, "projectVideoLabel", "Video"), true));
         }
 
         return (
-          '<article class="card project-card">' +
-          '<div class="project-media">' + mediaHtml + "</div>" +
+          '<article class="card card-interactive project-card" data-reveal>' +
+          '<div class="project-media"><div class="project-media-grid" aria-hidden="true"></div>' + mediaInner + "</div>" +
           '<div class="project-top">' +
           '<h3 class="project-title">' + C.escapeHtml(item.name) + "</h3>" +
           (item.status ? '<span class="badge">' + C.escapeHtml(item.status) + "</span>" : "") +
@@ -557,10 +591,13 @@
           .map(function (lab) {
             var href = lab.url || (proj.learningLabBaseUrl || "") + lab.name;
             return (
-              '<a class="card lab-card" href="' +
+              '<a class="card card-interactive lab-card" href="' +
               C.escapeHtml(href) +
-              '" target="_blank" rel="noopener noreferrer">' +
+              '" target="_blank" rel="noopener noreferrer" data-reveal>' +
+              '<div class="lab-card-head">' +
               '<span class="lab-name">' + C.escapeHtml(lab.name) + "</span>" +
+              '<span class="lab-arrow" aria-hidden="true">' + C.svgIcon("external", "", 15) + "</span>" +
+              "</div>" +
               '<p class="lab-desc">' + C.escapeHtml(lab.summary) + "</p>" +
               renderChips(lab.tech) +
               "</a>"
@@ -569,18 +606,14 @@
           .join("");
 
         var moreLink = proj.learningLabMoreUrl
-          ? '<div class="lab-more"><a class="btn btn-secondary btn-sm" href="' +
-            C.escapeHtml(proj.learningLabMoreUrl) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            C.escapeHtml(uiLabel(content, "learningLabMoreLabel", "More on GitHub")) +
-            " " +
-            C.svgIcon("external", "", 15) +
-            "</a></div>"
+          ? '<div class="lab-more" data-reveal>' +
+            renderActionButton(proj.learningLabMoreUrl, "github", uiLabel(content, "learningLabMoreLabel", "More on GitHub"), true) +
+            "</div>"
           : "";
 
         labHtml =
           '<div class="lab-block">' +
-          '<h3 class="lab-title">' + C.escapeHtml(proj.learningLabTitle || "Learning lab") + "</h3>" +
+          '<h3 class="lab-title" data-reveal>' + C.escapeHtml(proj.learningLabTitle || "Learning lab") + "</h3>" +
           '<div class="lab-grid">' + labCards + "</div>" +
           moreLink +
           "</div>";
@@ -596,7 +629,6 @@
   function renderCredentials(sec, content, config) {
     var cred = content.credentials;
 
-    // Certifications: earned first, then inProgress; never show years
     var allCerts = C.visibleItems(cred.certifications);
     var sortedCerts = allCerts.filter(function (c) { return !c.inProgress; }).concat(
       allCerts.filter(function (c) { return Boolean(c.inProgress); })
@@ -608,7 +640,9 @@
           ? '<a class="cred-name" href="' + C.escapeHtml(cert.url) + '" target="_blank" rel="noopener noreferrer">' + C.escapeHtml(cert.name) + "</a>"
           : '<span class="cred-name">' + C.escapeHtml(cert.name) + "</span>";
         var statusBadge = cert.inProgress
-          ? '<span class="badge badge-muted">' + C.escapeHtml(uiLabel(content, "certInProgressBadge", "In progress")) + "</span>"
+          ? '<span class="badge badge-muted"><span class="badge-dot" aria-hidden="true"></span>' +
+            C.escapeHtml(uiLabel(content, "certInProgressBadge", "In progress")) +
+            "</span>"
           : "";
         return (
           "<li>" +
@@ -646,26 +680,25 @@
       .join("");
 
     var visibleLangs = C.visibleTexts(cred.languages);
-    var langsHtml =
-      visibleLangs.length
-        ? '<div class="cred-languages"><strong>' +
-          C.escapeHtml(uiLabel(content, "languagesLabel", "Languages:")) +
-          "</strong> " +
-          C.escapeHtml(visibleLangs.join(", ")) +
-          "</div>"
-        : "";
+    var langsHtml = visibleLangs.length
+      ? '<div class="cred-languages"><strong>' +
+        C.escapeHtml(uiLabel(content, "languagesLabel", "Languages:")) +
+        "</strong> " +
+        C.escapeHtml(visibleLangs.join(", ")) +
+        "</div>"
+      : "";
 
     var grid =
       '<div class="credentials-grid">' +
-      '<article class="card">' +
+      '<article class="card card-interactive" data-reveal>' +
       '<h3 class="cred-card-title">' + C.svgIcon("badgeCheck", "", 19) + "<span>" + C.escapeHtml(uiLabel(content, "certificationsTitle", "Certifications")) + "</span></h3>" +
       '<ul class="cred-list">' + certsHtml + "</ul>" +
       "</article>" +
-      '<article class="card">' +
+      '<article class="card card-interactive" data-reveal>' +
       '<h3 class="cred-card-title">' + C.svgIcon("award", "", 19) + "<span>" + C.escapeHtml(uiLabel(content, "achievementsTitle", "Achievements")) + "</span></h3>" +
       '<ul class="cred-list">' + achHtml + "</ul>" +
       "</article>" +
-      '<article class="card">' +
+      '<article class="card card-interactive" data-reveal>' +
       '<h3 class="cred-card-title">' + C.svgIcon("graduationCap", "", 19) + "<span>" + C.escapeHtml(uiLabel(content, "educationTitle", "Education")) + "</span></h3>" +
       '<ul class="cred-list">' + eduHtml + "</ul>" +
       langsHtml +
@@ -684,7 +717,7 @@
     var hobbyCards = hobbies
       .map(function (h) {
         return (
-          '<article class="card">' +
+          '<article class="card card-interactive" data-reveal>' +
           '<span class="hobby-icon">' + C.svgIcon(h.icon || "sparkles", "", 20) + "</span>" +
           '<h3 class="hobby-title">' + C.escapeHtml(h.title) + "</h3>" +
           '<p class="hobby-desc">' + C.escapeHtml(h.description) + "</p>" +
@@ -706,7 +739,7 @@
               var ytId = C.escapeHtml(ride.youtubeId);
               var title = C.escapeHtml(ride.title || "Ride video");
               return (
-                '<div class="card">' +
+                '<div class="card card-interactive" data-reveal>' +
                 '<button type="button" class="ride-thumb-btn" data-youtube-id="' +
                 ytId +
                 '" data-youtube-title="' +
@@ -743,9 +776,9 @@
           stories
             .map(function (story) {
               return (
-                '<a class="card writing-card" href="' +
+                '<a class="card card-interactive writing-card" href="' +
                 C.escapeHtml(story.url) +
-                '" target="_blank" rel="noopener noreferrer">' +
+                '" target="_blank" rel="noopener noreferrer" data-reveal>' +
                 '<div><span class="badge">' + C.escapeHtml(uiLabel(content, "storyBadge", "Wattpad")) + "</span></div>" +
                 '<h4 class="case-title">' + C.escapeHtml(story.title) + "</h4>" +
                 "</a>"
@@ -771,8 +804,8 @@
         : "";
 
     var inner =
-      '<div class="contact-box">' +
-      '<span class="section-eyebrow">' + C.escapeHtml(contact.eyebrow || sec.eyebrow) + "</span>" +
+      '<div class="contact-box" data-reveal>' +
+      '<span class="section-eyebrow" style="margin-bottom:0.65rem;">' + C.escapeHtml(contact.eyebrow || sec.eyebrow) + "</span>" +
       '<h2 class="section-title">' + C.escapeHtml(contact.title || "Let's talk") + "</h2>" +
       '<p class="contact-text">' + C.escapeHtml((contact.text || "") + freelanceSentence) + "</p>" +
       '<div class="contact-actions">' +
@@ -795,6 +828,7 @@
     var profile = content.profile;
     var builtWith = (content.footer && content.footer.builtWith) ||
       "Built with HTML, CSS and JavaScript - Hosted on GitHub Pages";
+    var topLabel = uiLabel(content, "backToTopLabel", "Back to top");
 
     return (
       '<footer class="site-footer">' +
@@ -803,8 +837,12 @@
       '<p class="footer-copy">&copy; ' + year + " " + C.escapeHtml(profile.name) + "</p>" +
       '<p class="footer-sub">' + C.escapeHtml(builtWith) + "</p>" +
       "</div>" +
-      '<div class="hero-social-row">' +
-      renderSocialLinks(profile) +
+      '<div class="footer-right">' +
+      '<div class="hero-social-row">' + renderSocialLinks(profile) + "</div>" +
+      '<a class="btn btn-secondary btn-sm" href="#top" aria-label="' + C.escapeHtml(topLabel) + '">' +
+      C.svgIcon("arrowUp", "", 15) +
+      "<span>" + C.escapeHtml(topLabel) + "</span>" +
+      "</a>" +
       "</div>" +
       "</div>" +
       "</footer>"
@@ -844,8 +882,128 @@
     );
   }
 
+  function updateScrollDecor() {
+    var header = document.getElementById("site-header");
+    var bar = document.getElementById("scroll-progress");
+    var scrollY = global.scrollY || global.pageYOffset || 0;
+
+    if (header) {
+      if (scrollY > 12) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+
+    if (bar) {
+      var docHeight = document.documentElement.scrollHeight - global.innerHeight;
+      var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+  }
+
+  function closeMobileMenu() {
+    var mobileMenu = document.getElementById("mobile-menu");
+    var menuToggle = document.getElementById("menu-toggle");
+    if (!mobileMenu || !menuToggle) return;
+    mobileMenu.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.innerHTML = C.svgIcon("menu", "", 18);
+  }
+
+  function bindGlobalListenersOnce() {
+    if (state.globalListenersBound) return;
+    state.globalListenersBound = true;
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMobileMenu();
+    });
+
+    var ticking = false;
+    global.addEventListener(
+      "scroll",
+      function () {
+        if (ticking) return;
+        ticking = true;
+        global.requestAnimationFrame(function () {
+          updateScrollDecor();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+  }
+
+  function setupObservers(sections) {
+    if (state.navObserver) {
+      state.navObserver.disconnect();
+      state.navObserver = null;
+    }
+    if (state.revealObserver) {
+      state.revealObserver.disconnect();
+      state.revealObserver = null;
+    }
+
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav-target]"));
+    function setActiveNav(id) {
+      navLinks.forEach(function (link) {
+        if (link.getAttribute("data-nav-target") === id) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in global && sections.length) {
+      state.navObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+      );
+      sections.forEach(function (sec) {
+        var el = document.getElementById(sec.id);
+        if (el) state.navObserver.observe(el);
+      });
+    }
+
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+    if (!("IntersectionObserver" in global) || prefersReducedMotion()) {
+      document.documentElement.classList.remove("js-reveal");
+      revealEls.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    document.documentElement.classList.add("js-reveal");
+    state.revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            state.revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+
+    revealEls.forEach(function (el) {
+      state.revealObserver.observe(el);
+    });
+  }
+
   function setupInteractions(config, sections, content) {
     C.bindThemeToggle(document.getElementById("theme-toggle"));
+    bindGlobalListenersOnce();
+    updateScrollDecor();
+    setupObservers(sections);
 
     // Hero photo fallback to initials
     var heroPhoto = document.getElementById("hero-photo");
@@ -864,13 +1022,6 @@
     // Mobile menu
     var menuToggle = document.getElementById("menu-toggle");
     var mobileMenu = document.getElementById("mobile-menu");
-    function closeMobileMenu() {
-      if (!mobileMenu || !menuToggle) return;
-      mobileMenu.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.innerHTML = C.svgIcon("menu", "", 18);
-    }
-
     if (menuToggle && mobileMenu) {
       menuToggle.addEventListener("click", function () {
         var isOpen = mobileMenu.classList.toggle("open");
@@ -880,10 +1031,6 @@
 
       mobileMenu.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", closeMobileMenu);
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeMobileMenu();
       });
     }
 
@@ -902,6 +1049,17 @@
       });
     });
 
+    // Subtle pointer spotlight on interactive cards
+    if (!prefersReducedMotion()) {
+      document.querySelectorAll(".card-interactive").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+        });
+      });
+    }
+
     // Lazy YouTube-nocookie embed for rides
     document.querySelectorAll("[data-youtube-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -916,35 +1074,6 @@
         btn.replaceWith(iframe);
       });
     });
-
-    // Scroll spy for visible sections
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav-target]"));
-    function setActiveNav(id) {
-      navLinks.forEach(function (link) {
-        if (link.getAttribute("data-nav-target") === id) {
-          link.classList.add("active");
-        } else {
-          link.classList.remove("active");
-        }
-      });
-    }
-
-    if ("IntersectionObserver" in global && sections.length) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setActiveNav(entry.target.id);
-            }
-          });
-        },
-        { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
-      );
-      sections.forEach(function (sec) {
-        var el = document.getElementById(sec.id);
-        if (el) observer.observe(el);
-      });
-    }
 
     // Owner switch panel
     var openBtn = document.getElementById("switch-panel-open");
