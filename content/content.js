@@ -360,7 +360,7 @@ window.SITE_CONTENT = {
         ],
         tech: ["Flutter", "Dart", "Material 3"],
         codeUrl: "https://github.com/tejajagadeep/purchase-tracker",
-        apkUrl: "https://drive.google.com/file/d/1amzepUWPc390H6poq0ZZ-0IJFhlZYPQh/view?usp=sharing",
+        apkUrl: "https://drive.google.com/file/d/1PhW5a3J7cdTEtCnZAKHI4-hj8suuNgRt/view?usp=sharing",
         demoUrl: "https://tejajagadeep.github.io/purchase-tracker-web/",
         videoUrl: "",
         resumeInclude: true
