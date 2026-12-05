@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kollimarla Jagadeep - Senior Software Engineer (Java, Spring Boot, Angular)</title>
   <meta name="description" content="Personal portfolio of Kollimarla Jagadeep, Senior Software Engineer at HSBC Technology India specializing in Java, Spring Boot microservices, Angular, and Power Automate.">
-  <meta name="theme-color" content="#4F46E5">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070C18" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="theme-color-meta" content="#070C18">
   <link rel="canonical" href="https://tejajagadeep.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
@@ -13,23 +15,31 @@
   <meta property="og:title" content="Kollimarla Jagadeep - Senior Software Engineer (Java, Spring Boot, Angular)">
   <meta property="og:description" content="Senior Software Engineer building Java and Spring Boot microservices, Angular applications, and reliable enterprise integrations.">
   <meta property="og:url" content="https://tejajagadeep.github.io/">
+  <!-- Social preview image (toggled off until assets/img/og-image.jpg is added)
+  <meta property="og:image" content="https://tejajagadeep.github.io/assets/img/og-image.jpg">
+  -->
 
   <meta name="twitter:card" content="summary">
+  <!-- <meta name="twitter:card" content="summary_large_image"> -->
   <meta name="twitter:title" content="Kollimarla Jagadeep - Senior Software Engineer (Java, Spring Boot, Angular)">
   <meta name="twitter:description" content="Senior Software Engineer building Java and Spring Boot microservices, Angular applications, and reliable enterprise integrations.">
+  <!-- <meta name="twitter:image" content="https://tejajagadeep.github.io/assets/img/og-image.jpg"> -->
 
   <script>
     (function () {
+      var isDark = true;
       try {
         var saved = localStorage.getItem("theme");
-        if (saved !== "light") document.documentElement.classList.add("dark");
-      } catch (e) {
-        document.documentElement.classList.add("dark");
-      }
+        isDark = saved !== "light";
+      } catch (e) {}
+      if (isDark) document.documentElement.classList.add("dark");
+      var meta = document.getElementById("theme-color-meta");
+      if (meta) meta.setAttribute("content", isDark ? "#070C18" : "#F8FAFC");
     })();
   </script>
 
-  <script type="application/ld+json">
+  <!-- Person JSON-LD (add "image": "https://tejajagadeep.github.io/assets/img/og-image.jpg" once og-image.jpg is added) -->
+  <script type="application/ld+json" id="person-jsonld">
   {
     "@context": "https://schema.org",
     "@type": "Person",

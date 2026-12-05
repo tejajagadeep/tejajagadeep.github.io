@@ -31,11 +31,11 @@
     sheet.style.lineHeight = "";
     contentEl.style.zoom = "";
 
-    // Keep inside A4 (277mm) and Letter (259.4mm) printable heights while filling the page
+    // Fit inside A4 printable height (297mm - 20mm top/bottom margins = 277mm, buffer for print font metrics)
     var pxPerMm = sheet.getBoundingClientRect().width / 210;
-    var maxContentHeight = 258 * pxPerMm;
-    var size = parseFloat(global.getComputedStyle(sheet).fontSize) * 0.75 || 8.4;
-    var lh = 1.3;
+    var maxContentHeight = 264 * pxPerMm;
+    var size = parseFloat(global.getComputedStyle(sheet).fontSize) * 0.75 || 8.25;
+    var lh = 1.28;
 
     while (contentEl.scrollHeight > maxContentHeight && size > 7.4) {
       size = Math.round((size - 0.2) * 10) / 10;
@@ -187,7 +187,15 @@
                 "<span>" + C.escapeHtml(shortUrl(proj.codeUrl)) + "</span></a>"
             );
           }
-          if (proj.apkUrl) {
+          if (proj.demoUrl) {
+            links.push(
+              '<a class="r-inline-link" href="' +
+                C.escapeHtml(proj.demoUrl) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                C.svgIcon("external", "", 11) +
+                "<span>" + C.escapeHtml(u.resumeDemoLabel || "Live demo") + "</span></a>"
+            );
+          } else if (proj.apkUrl) {
             links.push(
               '<a class="r-inline-link" href="' +
                 C.escapeHtml(proj.apkUrl) +

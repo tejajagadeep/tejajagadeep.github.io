@@ -9,6 +9,8 @@ window.SITE_CONTENT = {
     location: "Hyderabad, Telangana, India",
     careerStart: "2021-09",
     photo: "assets/img/profile.jpg",
+    ogImage: "https://tejajagadeep.github.io/assets/img/og-image.jpg",
+    personImage: "https://tejajagadeep.github.io/assets/img/og-image.jpg",
     email: "teja.jagadeep@gmail.com",
     website: "https://tejajagadeep.github.io/",
     linkedin: "https://www.linkedin.com/in/kollimarla-jagadeep/",
@@ -52,13 +54,13 @@ window.SITE_CONTENT = {
     title: "About",
     subtitle: "",
     paragraphs: [
-      "I decided I wanted to be a software engineer when I was seven, and I never changed course. Today I am a Senior Software Engineer at HSBC Technology India with {years}+ years of experience building backend services and full-stack applications for banking.",
+      "I decided I wanted to be a software engineer when I was seven, and I never changed course. Today I am a dedicated Senior Software Engineer at HSBC Technology India with {years}+ years of experience building backend services and full-stack applications for banking.",
       "I enjoy understanding how applications work underneath and how the parts of a system connect. I learn complex systems fast (I learned a 70+ repository platform on my own in two weeks), I like debugging the problems others get stuck on, and I prefer root-cause fixes over workarounds. My background spans Angular front ends, Spring Boot microservices and Power Automate integrations, so I can follow a problem across the whole stack.",
-      "Teammates come to me for technical guidance and for clear explanations of complex concepts; I have trained 20+ engineers. My goal is to grow into a Senior Software Architect who designs complete, high-quality solutions."
+      "I take a responsible, ownership-driven approach to my work, and teammates come to me for technical guidance and clear explanations of complex concepts; I have trained 20+ engineers. My goal is to grow into a Senior Software Architect who designs complete, high-quality solutions."
     ],
     aimingFor: [
       "SDE-2 / SDE-3",
-      "Senior Backend or Full-Stack Engineer",
+      "Consultant Specialist",
       "Tech Lead"
     ],
     longTermGoal: "Senior Software Architect",
@@ -214,6 +216,23 @@ window.SITE_CONTENT = {
     items: [
       {
         title: "Ending a year-long gateway timeout",
+        highlight: {
+          value: "100%",
+          label: "Approval sync reliability"
+        },
+        comparison: {
+          beforeLabel: "Before",
+          beforeValue: "Blocking call -> timed out (1+ yr)",
+          beforePct: 22,
+          afterLabel: "After",
+          afterValue: "Async polling -> 100% sync",
+          afterPct: 100
+        },
+        flow: [
+          "Start operation",
+          "Poll status at intervals (<=1 hr)",
+          "Continue on success or mark failed"
+        ],
         problem:
           "Approval actions had to be written through a gateway to a legacy IBM i system; some steps took far longer than the gateway allowed, so calls timed out and approvals fell out of sync.",
         approach:
@@ -225,6 +244,24 @@ window.SITE_CONTENT = {
       },
       {
         title: "From 30 seconds to 2-5 seconds",
+        highlight: {
+          value: "85-90%",
+          label: "Faster document data (30s to 2-5s)"
+        },
+        comparison: {
+          beforeLabel: "Before",
+          beforeValue: "~30s (50+ UI table reads)",
+          beforePct: 100,
+          afterLabel: "After",
+          afterValue: "2-5s (1 Spring Boot API)",
+          afterPct: 14
+        },
+        flow: [
+          "Single UI call",
+          "Spring Boot API + cache",
+          "Parallel Dataverse reads",
+          "2-5s PDF data"
+        ],
         problem:
           "A low-code app built proposal document (PDF) data itself from 50+ Dataverse tables with nested loops, so generation took around 30 seconds.",
         approach:
@@ -241,6 +278,23 @@ window.SITE_CONTENT = {
       },
       {
         title: "Making a 70+ repo platform easier to support with AI",
+        highlight: {
+          value: "70+",
+          label: "Repositories covered by AI skills"
+        },
+        comparison: {
+          beforeLabel: "Before",
+          beforeValue: "Slow onboarding & manual triage",
+          beforePct: 100,
+          afterLabel: "After",
+          afterValue: "AI skills across 70+ repos (Q1 2026 award)",
+          afterPct: 35
+        },
+        flow: [
+          "Learn 70+ repos",
+          "Write AI skill & triage files",
+          "Improve team & cross-team AI agent"
+        ],
         problem:
           "The platform was large and complex, so onboarding new joiners and triaging incidents was slow.",
         approach:
@@ -252,6 +306,23 @@ window.SITE_CONTENT = {
       },
       {
         title: "Cleaning up security tokens across 250+ apps",
+        highlight: {
+          value: "70%",
+          label: "Faster processing across 250+ apps"
+        },
+        comparison: {
+          beforeLabel: "Before",
+          beforeValue: "Manual checks across 250+ apps",
+          beforePct: 100,
+          afterLabel: "After",
+          afterValue: "70% faster via APIs (~200 owners)",
+          afterPct: 30
+        },
+        flow: [
+          "Check token data via APIs",
+          "Flag stale, test & wrong-env tokens",
+          "Attest with ~200 owners"
+        ],
         problem:
           "Tokens were still active for decommissioned apps, used by test apps, or used from the wrong environment; checking 250+ apps by hand would have taken a very long time.",
         approach:
@@ -276,7 +347,7 @@ window.SITE_CONTENT = {
       {
         name: "Purchase Tracker",
         status: "In daily use",
-        image: "",
+        image: "assets/img/purchase-tracker.png",
         summary:
           "A personal finance app I built for myself because Play Store apps were full of ads and could not be customised. I use it every day to plan and track my own spending.",
         resumeSummary:
@@ -290,14 +361,14 @@ window.SITE_CONTENT = {
         tech: ["Flutter", "Dart", "Material 3"],
         codeUrl: "https://github.com/tejajagadeep/purchase-tracker",
         apkUrl: "https://drive.google.com/file/d/1amzepUWPc390H6poq0ZZ-0IJFhlZYPQh/view?usp=sharing",
-        demoUrl: "",
+        demoUrl: "https://tejajagadeep.github.io/purchase-tracker-web/",
         videoUrl: "",
         resumeInclude: true
       },
       {
         name: "Movie App",
         status: "Learning project",
-        image: "",
+        image: "assets/img/movie-listing.png",
         summary:
           "A microservices system where I learned Spring Cloud, Kafka, Docker and AWS deployment end to end.",
         resumeSummary:
@@ -396,33 +467,48 @@ window.SITE_CONTENT = {
         name: "AWS Certified Cloud Practitioner",
         issuer: "Amazon Web Services",
         inProgress: false,
-        url: ""
+        url: "https://lnkd.in/p/g6--jANn",
+        image: ""
       },
       {
-        name: "GitHub Copilot - Java Developer",
-        issuer: "GitHub",
+        name: "White Belt 2025 - Java Spring API - LMS",
+        issuer: "Secure Code Warrior",
         inProgress: false,
-        url: ""
+        url: "https://lnkd.in/p/ghbmUppT",
+        image: ""
+      },
+      {
+        name: "Power Apps Developer White Belt Certification",
+        issuer: "HSBC",
+        inProgress: false,
+        url: "https://lnkd.in/p/ggXjDJiG",
+        image: ""
       },
       {
         name: "Cognizant GenC Next - FSE1 Accreditation",
         issuer: "Cognizant Technology Solutions",
         inProgress: false,
-        url: ""
+        url: "",
+        image: ""
       },
       {
         name: "GitHub Copilot (GH-300)",
         issuer: "GitHub",
         inProgress: true,
-        url: ""
+        url: "",
+        image: ""
       },
       {
         name: "Power Platform Fundamentals (PL-900)",
         issuer: "Microsoft",
         inProgress: true,
-        url: ""
+        url: "",
+        image: ""
       }
     ],
+    certificationsNote: "Selected highlights shown above — 100+ verified courses and accreditations across platforms.",
+    certificationsMoreLabel: "Full list on LinkedIn",
+    certificationsMoreUrl: "https://www.linkedin.com/in/kollimarla-jagadeep/details/certifications/",
     achievements: [
       {
         title: "Pat on the Back award",
@@ -518,6 +604,23 @@ window.SITE_CONTENT = {
     heroCtaWork: "View my work",
     heroCtaResume: "Resume",
     heroCtaContact: "Contact",
+    heroAimingLabel: "Aiming for >",
+    impactRegionLabel: "Career impact highlights",
+    copyEmailLabel: "Copy email",
+    copyEmailCopied: "Copied!",
+    copyEmailToast: "Email copied to clipboard",
+    copyEmailFallback: "Copy email manually:",
+    cmdButtonLabel: "Search",
+    cmdTitle: "Command menu",
+    cmdPlaceholder: "Jump to section, copy email, theme...",
+    cmdEmpty: "No matching commands found.",
+    cmdGroupSections: "Jump to section",
+    cmdGroupActions: "Actions",
+    cmdGroupSocial: "Links",
+    cmdActionCopyEmail: "Copy email address",
+    cmdActionResume: "Open printable resume",
+    cmdActionTheme: "Toggle light / dark theme",
+    cmdActionTop: "Jump to top",
     aboutAimingLabel: "What I am aiming for",
     aboutGoalLabel: "Long-term goal",
     aboutStackLabel: "Core stack",
@@ -527,11 +630,14 @@ window.SITE_CONTENT = {
     caseProblemLabel: "Problem",
     caseApproachLabel: "Approach",
     caseResultLabel: "Result",
+    caseFlowLabel: "How it works",
     caseArticleLabel: "Read the full story",
     projectCodeLabel: "Code",
     projectApkLabel: "Download APK",
-    projectDemoLabel: "Demo",
+    projectDemoLabel: "Live demo",
     projectVideoLabel: "Video",
+    lightboxExpandLabel: "Preview",
+    certPreviewLabel: "View certificate",
     learningLabMoreLabel: "More on GitHub",
     certificationsTitle: "Certifications",
     certInProgressBadge: "In progress",
@@ -553,6 +659,7 @@ window.SITE_CONTENT = {
     resumeExperienceHeading: "Experience",
     resumeProjectsHeading: "Projects",
     resumeTechLabel: "Tech:",
+    resumeDemoLabel: "Live demo",
     resumeApkLabel: "Android APK",
     resumeVideoDemoLabel: "Video demo",
     resumeCertsHeading: "Certifications",
