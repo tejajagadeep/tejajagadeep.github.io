@@ -148,7 +148,7 @@ window.SITE_CONTENT = {
         context:
           "Enterprise credit-approval platform (70+ repositories): Spring Boot microservices behind a Power Apps, Dataverse and Power Automate front end, integrated with an IBM i (AS/400) system of record.",
         bullets: [
-          "Built **two new Spring Boot services**: a decision-workflow service (recommend, approve, concur, reject, withdraw), built with the team, and a standalone document-data endpoint. I also maintain the external-channel proposal pipeline and the data service in front of the IBM i system.",
+          "Delivered **multiple enhancements across 6+ repositories and flows**, including a decision-workflow service (recommend, approve, concur, reject, withdraw) built with the team and a standalone document-data endpoint. I also maintain the external-channel proposal pipeline and the data service in front of the IBM i system.",
           "Cut document data generation from **~30s to 2-5s (85-90% faster)** by moving **50+ Dataverse table reads** from the UI into one API with caching, asynchronous parallel calls and memory-efficient processing.",
           "Fixed a gateway timeout between Dataverse and the IBM i system that had been open for **over a year**, using graceful asynchronous polling with a time limit. Result: **100% approval sync reliability**.",
           "Resolved **1,000+ production incidents** with root-cause fixes, working directly with users to unblock failed approvals. I also own development and deployments (Jenkins, Kubernetes on GCP).",
@@ -360,7 +360,7 @@ window.SITE_CONTENT = {
         ],
         tech: ["Flutter", "Dart", "Material 3"],
         codeUrl: "https://github.com/tejajagadeep/purchase-tracker",
-        apkUrl: "https://drive.google.com/file/d/1PhW5a3J7cdTEtCnZAKHI4-hj8suuNgRt/view?usp=sharing",
+        apkUrl: "https://drive.google.com/file/d/1ePtXW73okVzHBTizT9K6YciOTg96i9MZ/view?usp=sharing",
         demoUrl: "https://tejajagadeep.github.io/purchase-tracker-web/",
         videoUrl: "",
         resumeInclude: true
@@ -634,7 +634,7 @@ window.SITE_CONTENT = {
     caseArticleLabel: "Read the full story",
     projectCodeLabel: "Code",
     projectApkLabel: "Download APK",
-    projectDemoLabel: "Live demo",
+    projectDemoLabel: "Live app",
     projectVideoLabel: "Video",
     lightboxExpandLabel: "Preview",
     certPreviewLabel: "View certificate",
@@ -659,7 +659,7 @@ window.SITE_CONTENT = {
     resumeExperienceHeading: "Experience",
     resumeProjectsHeading: "Projects",
     resumeTechLabel: "Tech:",
-    resumeDemoLabel: "Live demo",
+    resumeDemoLabel: "Live app",
     resumeApkLabel: "Android APK",
     resumeVideoDemoLabel: "Video demo",
     resumeCertsHeading: "Certifications",
