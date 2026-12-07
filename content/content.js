@@ -75,7 +75,7 @@ window.SITE_CONTENT = {
       {
         name: "Backend",
         items: [
-          "Java (8, 21)",
+          "Java",
           "Spring Boot",
           "Spring Security",
           "Spring Cloud",
