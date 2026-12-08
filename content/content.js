@@ -3,7 +3,7 @@ window.SITE_CONTENT = {
     name: "Kollimarla Jagadeep",
     initials: "KJ",
     eyebrow: "Hi, I am",
-    headline: "Backend-focused Full-Stack Engineer (Java, Spring Boot, Angular)",
+    headline: "Backend-Focused Full-Stack Engineer | Java, Spring Boot, Microservices, Angular",
     title: "Senior Software Engineer",
     employer: "HSBC Technology India",
     location: "Hyderabad, Telangana, India",
@@ -20,17 +20,17 @@ window.SITE_CONTENT = {
     resumeRole: "Senior Software Engineer",
     resumeSpecialty: "Backend-focused Full-Stack (Java, Spring Boot, Angular)",
     resumeSummary:
-      "Senior Software Engineer with {years}+ years of experience building backend services and full-stack applications for banking. I build Java and Spring Boot microservices (Kubernetes on GCP), integrate them with Power Automate and Dataverse, and specialise in finding the root cause of hard production problems and making slow systems fast. I learn complex systems quickly, explain them clearly and have trained 20+ engineers."
+      "Senior Software Engineer with {years}+ years of experience building Java and Spring Boot microservices and full-stack applications for banking. Cut document data generation by 85-90%, fixed a gateway timeout that had been open for over a year, and resolved 1,000+ production incidents at the root cause. Experienced with Kubernetes on GCP, plus Power Automate and Dataverse integrations. Learn complex systems quickly, explain them clearly and have trained 20+ engineers."
   },
 
   impact: [
     {
       value: "{years}+",
-      label: "years building software for banking"
+      label: "years in banking technology"
     },
     {
       value: "85-90%",
-      label: "faster document data (30s to 2-5s)"
+      label: "faster document data generation (30s to 2-5s)"
     },
     {
       value: "1,000+",
@@ -54,9 +54,9 @@ window.SITE_CONTENT = {
     title: "About",
     subtitle: "",
     paragraphs: [
-      "I decided I wanted to be a software engineer when I was seven, and I never changed course. Today I am a dedicated Senior Software Engineer at HSBC Technology India with {years}+ years of experience building backend services and full-stack applications for banking.",
-      "I enjoy understanding how applications work underneath and how the parts of a system connect. I learn complex systems fast (I learned a 70+ repository platform on my own in two weeks), I like debugging the problems others get stuck on, and I prefer root-cause fixes over workarounds. My background spans Angular front ends, Spring Boot microservices and Power Automate integrations, so I can follow a problem across the whole stack.",
-      "I take a responsible, ownership-driven approach to my work, and teammates come to me for technical guidance and clear explanations of complex concepts; I have trained 20+ engineers. My goal is to grow into a Senior Software Architect who designs complete, high-quality solutions."
+      "I am a Senior Software Engineer at HSBC Technology India with {years}+ years of experience building backend services and full-stack applications for banking. My focus is Java and Spring Boot microservices, especially the parts of a system where performance and reliability matter most.",
+      "I like understanding how systems work underneath and how their parts connect. I pick up complex platforms quickly (I learned a 70+ repository platform on my own in two weeks), I enjoy the problems others get stuck on, and I fix root causes rather than symptoms. With experience across Angular front ends, Spring Boot microservices and Power Automate integrations, I can follow a problem through the whole stack.",
+      "I take ownership of what I build, and teammates come to me for technical guidance and clear explanations of complex concepts; I have trained 20+ engineers. I decided to become a software engineer at seven and never changed course. Next, I want to grow into a Senior Software Architect who designs complete, high-quality solutions."
     ],
     aimingFor: [
       "SDE-2 / SDE-3",
@@ -69,7 +69,7 @@ window.SITE_CONTENT = {
 
   skills: {
     title: "Skills",
-    subtitle: "Backend first, comfortable across the full stack. Highlighted: my core five.",
+    subtitle: "Backend-first, with hands-on experience across the full stack. My core five are highlighted.",
     core: ["Java", "Spring Boot", "Angular", "Microservices", "AWS"],
     groups: [
       {
@@ -137,7 +137,7 @@ window.SITE_CONTENT = {
 
   experience: {
     title: "Experience",
-    subtitle: "Banking technology since 2021 - from full-stack delivery to backend platforms and automation.",
+    subtitle: "Building banking technology since 2021, from full-stack delivery to backend platforms and automation.",
     jobs: [
       {
         role: "Senior Software Engineer",
@@ -148,12 +148,12 @@ window.SITE_CONTENT = {
         context:
           "Enterprise credit-approval platform (70+ repositories): Spring Boot microservices behind a Power Apps, Dataverse and Power Automate front end, integrated with an IBM i (AS/400) system of record.",
         bullets: [
-          "Delivered **multiple enhancements across 6+ repositories and flows**, including a decision-workflow service (recommend, approve, concur, reject, withdraw) built with the team and a standalone document-data endpoint. I also maintain the external-channel proposal pipeline and the data service in front of the IBM i system.",
-          "Cut document data generation from **~30s to 2-5s (85-90% faster)** by moving **50+ Dataverse table reads** from the UI into one API with caching, asynchronous parallel calls and memory-efficient processing.",
-          "Fixed a gateway timeout between Dataverse and the IBM i system that had been open for **over a year**, using graceful asynchronous polling with a time limit. Result: **100% approval sync reliability**.",
-          "Resolved **1,000+ production incidents** with root-cause fixes, working directly with users to unblock failed approvals. I also own development and deployments (Jenkins, Kubernetes on GCP).",
+          "Shipped **enhancements across 6+ repositories and flows**, including a team-built decision-workflow service (recommend, approve, concur, reject, withdraw) and a standalone document-data endpoint. Maintain the external-channel proposal pipeline and the data service in front of the IBM i system.",
+          "Cut document data generation from **~30s to 2-5s (85-90% faster)** by consolidating **50+ Dataverse table reads** from the UI into a single API with caching, asynchronous parallel calls and memory-efficient processing.",
+          "Achieved **100% approval sync reliability** by fixing a gateway timeout between Dataverse and the IBM i system that had been open for **over a year**, replacing the blocking call with time-bounded asynchronous polling.",
+          "Resolved **1,000+ production incidents** at the root cause, working directly with users to unblock failed approvals. Own development and deployments (Jenkins, Kubernetes on GCP).",
           "Build and support Power Automate cloud flows called from Canvas apps (error handling, retries, approvals, child flows, environment variables) and debug the Canvas apps together with the app team.",
-          "Wrote AI assistant skill files for my team covering **70+ repositories** and incident triage, and used them to improve another team's AI agent. Trained **20+ engineers** on the platform after learning it on my own in **two weeks**. **Pat on the Back award, Q1 2026**."
+          "Learned the platform on my own in **two weeks**, then trained **20+ engineers** on it. Wrote AI assistant skill files for my team covering **70+ repositories** and incident triage, and used them to improve another team's AI agent. Recognised with a **Pat on the Back award, Q1 2026**."
         ],
         tech: [
           "Java 8",
@@ -177,11 +177,12 @@ window.SITE_CONTENT = {
         context:
           "Security-token platform for a large banking client: it issues tokens to internal applications, which use them to call each other's APIs.",
         bullets: [
-          "Built a Spring Boot automation that found risky tokens: tokens of decommissioned applications, tokens still used by test applications, and production tokens used in lower environments.",
-          "Ran an attestation campaign across **250+ applications** and **~200 application owners**, using a Spring Boot reporting tool that checked the data through APIs instead of slow manual checks. Processing time dropped by **70%**.",
-          "Automated prerequisite checks for tickets, from **~1 hour to 5 minutes** each, saving **100+ hours a month** across **450+ tickets**.",
+          "Built a Spring Boot automation to detect risky tokens: tokens of decommissioned applications, tokens still used by test applications, and production tokens used in lower environments.",
+          "Ran an attestation campaign across **250+ applications** and **~200 application owners**, building a Spring Boot reporting tool that checked the data through APIs instead of slow manual checks and cut processing time by **70%**.",
+          "Automated prerequisite checks for tickets, cutting each from **~1 hour to 5 minutes** and saving **100+ hours a month** across **450+ tickets**.",
           "Delivered **8+ web applications** (Angular, Spring Boot, REST APIs) with **85% code coverage**, and made responses **20% faster** through caching and table refactoring.",
-          "Helped migrate the platform. Mentored **9 junior developers** (Spring Boot, Git, AWS deployment), interviewed **18 candidates (7 hired)** and did code reviews in Agile teams."
+          "Contributed to the platform migration and mentored **9 junior developers** on Spring Boot, Git and AWS deployment.",
+          "Interviewed **18 candidates (7 hired)** and conducted code reviews in Agile teams."
         ],
         tech: [
           "Java",
@@ -202,7 +203,7 @@ window.SITE_CONTENT = {
         end: "2021-08",
         context: "",
         bullets: [
-          "Built and deployed an application from scratch with cross-functional teams (Java, Spring Boot, SQL, Angular, AWS).",
+          "Built and deployed an application from scratch with cross-functional teams using Java, Spring Boot, SQL, Angular, AWS.",
           "Recognised for completing a case study in **one week**."
         ],
         tech: ["Java", "Spring Boot", "SQL", "Angular", "AWS"]
@@ -212,7 +213,7 @@ window.SITE_CONTENT = {
 
   caseStudies: {
     title: "Case studies",
-    subtitle: "Real problems I have solved, described without confidential details.",
+    subtitle: "Real problems I have solved at work, with confidential details removed.",
     items: [
       {
         title: "Ending a year-long gateway timeout",
@@ -236,9 +237,9 @@ window.SITE_CONTENT = {
         problem:
           "Approval actions had to be written through a gateway to a legacy IBM i system; some steps took far longer than the gateway allowed, so calls timed out and approvals fell out of sync.",
         approach:
-          "Replaced the long blocking call with graceful asynchronous polling: start the operation, check its status at intervals for up to one hour, then continue on success or mark it failed so it can be handled.",
+          "Replaced the long blocking call with graceful asynchronous polling: start the operation, check its status at intervals for up to one hour, then continue on success or mark it failed for follow-up.",
         result:
-          "100% approval sync reliability; a problem open for over a year was closed.",
+          "100% approval sync reliability, closing a problem that had been open for over a year.",
         tech: ["Java", "Spring Boot", "REST", "Power Automate", "Dataverse"],
         articleUrl: ""
       },
@@ -263,10 +264,10 @@ window.SITE_CONTENT = {
           "2-5s PDF data"
         ],
         problem:
-          "A low-code app built proposal document (PDF) data itself from 50+ Dataverse tables with nested loops, so generation took around 30 seconds.",
+          "A low-code app assembled proposal document (PDF) data itself from 50+ Dataverse tables using nested loops, so generation took around 30 seconds.",
         approach:
-          "Moved the work into one Spring Boot API with caching, asynchronous parallel calls and memory-efficient processing; the app now makes a single call and gets the same output.",
-        result: "2-5 seconds, 85-90% faster.",
+          "Moved the work into one Spring Boot API with caching, asynchronous parallel calls and memory-efficient processing. The app now makes one call and gets the same output.",
+        result: "Generation time dropped to 2-5 seconds (85-90% faster).",
         tech: [
           "Java",
           "Spring Boot",
@@ -296,11 +297,11 @@ window.SITE_CONTENT = {
           "Improve team & cross-team AI agent"
         ],
         problem:
-          "The platform was large and complex, so onboarding new joiners and triaging incidents was slow.",
+          "The platform was large and complex, which slowed down onboarding new joiners and triaging incidents.",
         approach:
           "Wrote AI assistant skill files for my team that describe how the repositories work and how to triage production bugs, then used them to improve another team's AI agent.",
         result:
-          "Faster delivery and onboarding: recognised with a Pat on the Back award (Q1 2026).",
+          "Faster delivery and onboarding, recognised with a Pat on the Back award (Q1 2026).",
         tech: ["GitHub Copilot", "AI-assisted development"],
         articleUrl: ""
       },
@@ -324,10 +325,10 @@ window.SITE_CONTENT = {
           "Attest with ~200 owners"
         ],
         problem:
-          "Tokens were still active for decommissioned apps, used by test apps, or used from the wrong environment; checking 250+ apps by hand would have taken a very long time.",
+          "Tokens were still active for decommissioned apps, used by test apps, or used from the wrong environment, and checking 250+ apps by hand would have taken a very long time.",
         approach:
-          "Built a Spring Boot tool that checked token data through APIs and produced reports, then ran an attestation campaign with ~200 application owners.",
-        result: "70% faster processing and a clear list of gaps to fix.",
+          "Built a Spring Boot tool that checked token data through APIs and generated reports, then ran an attestation campaign with ~200 application owners.",
+        result: "70% faster processing and a clear, actionable list of gaps to fix.",
         tech: ["Java", "Spring Boot", "REST APIs"],
         articleUrl: ""
       }
@@ -342,21 +343,22 @@ window.SITE_CONTENT = {
 
   projects: {
     title: "Projects",
-    subtitle: "Things I build to learn, to solve my own problems, and to show how I think.",
+    subtitle: "Projects I build to solve real problems, learn new technologies and show how I approach engineering.",
     featured: [
       {
         name: "Purchase Tracker",
         status: "In daily use",
         image: "assets/img/purchase-tracker.png",
         summary:
-          "A personal finance app I built for myself because Play Store apps were full of ads and could not be customised. I use it every day to plan and track my own spending.",
+          "A personal finance app I built because Play Store apps were full of ads and could not be customised. I use it every day to plan and track my spending.",
         resumeSummary:
-          "Offline personal finance app built for daily spending tracking, budget planning, reusable templates, and JSON backup/restore.",
+          "Offline-first personal finance app for daily spending tracking, reusable templates, JSON backup/restore, and GitHub sync across web and Android.",
         highlights: [
           "Planned vs actual spend and savings",
           "Groups, sub-groups and a calendar of daily totals",
           "Reusable templates for recurring lists",
-          "100% offline with JSON backup and restore"
+          "100% offline with JSON backup and restore",
+          "Optional GitHub repository sync to keep web and Android (APK) data in sync"
         ],
         tech: ["Flutter", "Dart", "Material 3"],
         codeUrl: "https://github.com/tejajagadeep/purchase-tracker",
@@ -370,7 +372,7 @@ window.SITE_CONTENT = {
         status: "Learning project",
         image: "assets/img/movie-listing.png",
         summary:
-          "A microservices system where I learned Spring Cloud, Kafka, Docker and AWS deployment end to end.",
+          "A microservices system I built to learn Spring Cloud, Kafka, Docker and AWS deployment end to end.",
         resumeSummary:
           "End-to-end microservices platform with JWT API gateway, service discovery, Kafka eventing, MySQL/MongoDB, Zipkin tracing, and Docker on AWS.",
         highlights: [
@@ -411,9 +413,9 @@ window.SITE_CONTENT = {
       {
         name: "This portfolio",
         status: "Live",
-        image: "",
+        image: "assets/img/portfolio-web.png",
         summary:
-          "A fast static site in plain HTML, CSS and JavaScript. All content lives in one data file, every section has a toggle, and the printable resume is built from the same content.",
+          "A fast, dependency-free static site in plain HTML, CSS and JavaScript. All content lives in one data file, every section can be toggled, and the printable resume is built from the same content.",
         highlights: [],
         tech: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
         codeUrl: "https://github.com/tejajagadeep/tejajagadeep.github.io",
@@ -569,12 +571,12 @@ window.SITE_CONTENT = {
       {
         icon: "bike",
         title: "Motorbike rides",
-        description: "Riding is how I reset. Ride videos are coming soon."
+        description: "Riding is how I reset."
       },
       {
         icon: "users",
         title: "People first",
-        description: "Friendly and approachable: teammates feel comfortable asking me anything."
+        description: "Friendly and approachable, so teammates feel comfortable asking me anything."
       }
     ],
     rides: [],
@@ -584,7 +586,7 @@ window.SITE_CONTENT = {
   contact: {
     eyebrow: "What's next?",
     title: "Let's talk",
-    text: "I am always happy to talk about backend engineering, system design and interesting problems. The fastest way to reach me is email or LinkedIn.",
+    text: "I am always open to conversations about backend roles, system design and challenging engineering problems. Email or LinkedIn is the fastest way to reach me.",
     freelanceNote: "I am also open to selected freelance work."
   },
 
