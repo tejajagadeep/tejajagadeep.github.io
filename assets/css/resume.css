@@ -300,6 +300,18 @@ a:hover {
   margin-bottom: 1.5pt;
 }
 
+.r-cert-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--resume-border);
+  text-underline-offset: 1.5pt;
+}
+
+.r-cert-link:hover {
+  color: var(--resume-accent);
+  text-decoration-color: var(--resume-accent);
+}
+
 .r-in-progress {
   margin: 2.5pt 0 0;
   font-size: 8.1pt;

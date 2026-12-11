@@ -473,6 +473,13 @@ window.SITE_CONTENT = {
         image: ""
       },
       {
+        name: "GitHub Copilot (GH-300)",
+        issuer: "GitHub",
+        inProgress: false,
+        url: "https://learn.microsoft.com/en-us/users/kollimarlajagadeep-1061/credentials/certification/github-copilot",
+        image: ""
+      },
+      {
         name: "White Belt 2025 - Java Spring API - LMS",
         issuer: "Secure Code Warrior",
         inProgress: false,
@@ -490,13 +497,6 @@ window.SITE_CONTENT = {
         name: "Cognizant GenC Next - FSE1 Accreditation",
         issuer: "Cognizant Technology Solutions",
         inProgress: false,
-        url: "",
-        image: ""
-      },
-      {
-        name: "GitHub Copilot (GH-300)",
-        issuer: "GitHub",
-        inProgress: true,
         url: "",
         image: ""
       },

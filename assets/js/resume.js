@@ -236,7 +236,10 @@
       '<ul class="r-list-compact">' +
       earnedCerts
         .map(function (c) {
-          return "<li><strong>" + C.escapeHtml(c.name) + "</strong> &mdash; " + C.escapeHtml(c.issuer) + "</li>";
+          var nameHtml = c.url
+            ? '<a class="r-cert-link" href="' + C.escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + C.escapeHtml(c.name) + "</strong></a>"
+            : "<strong>" + C.escapeHtml(c.name) + "</strong>";
+          return "<li>" + nameHtml + " &mdash; " + C.escapeHtml(c.issuer) + "</li>";
         })
         .join("") +
       "</ul>" +
