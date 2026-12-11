@@ -474,7 +474,7 @@ window.SITE_CONTENT = {
       },
       {
         name: "GitHub Copilot (GH-300)",
-        issuer: "GitHub",
+        issuer: "Microsoft",
         inProgress: false,
         url: "https://learn.microsoft.com/en-us/users/kollimarlajagadeep-1061/credentials/certification/github-copilot",
         image: ""

@@ -146,8 +146,8 @@ a:hover {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4pt;
-  font-size: 7.4pt;
+  gap: 3pt;
+  font-size: 6.35pt;
   color: var(--resume-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -156,12 +156,14 @@ a:hover {
 .r-contact-item {
   display: inline-flex;
   align-items: center;
-  gap: 3pt;
+  gap: 2.5pt;
   color: var(--resume-text);
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .r-contact-item svg {
+  width: 1em;
+  height: 1em;
   color: var(--resume-accent);
   flex-shrink: 0;
 }

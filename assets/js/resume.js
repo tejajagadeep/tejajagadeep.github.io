@@ -13,10 +13,14 @@
 
   function fitContactLine() {
     var line = document.getElementById("r-contact-line");
-    if (!line || global.innerWidth <= 820) return;
-    var size = 7.4;
+    if (!line) return;
+    if (global.getComputedStyle(line).flexWrap === "wrap") {
+      line.style.fontSize = "";
+      return;
+    }
+    var size = 7.2;
     line.style.fontSize = size + "pt";
-    while (line.scrollWidth > line.clientWidth - 4 && size > 6.0) {
+    while (line.scrollWidth > line.clientWidth - 6 && size > 5.0) {
       size = Math.round((size - 0.2) * 10) / 10;
       line.style.fontSize = size + "pt";
     }
@@ -86,13 +90,25 @@
       "</div>" +
       "</div>";
 
-    var contactItems = [
-      '<span class="r-contact-item">' + C.svgIcon("pin", "", 11) + "<span>" + C.escapeHtml(p.location) + "</span></span>",
+    var privateData = global.SITE_PRIVATE || {};
+    var phone = privateData.resumePhone || "";
+    var contactParts = [
+      '<span class="r-contact-item">' + C.svgIcon("pin", "", 11) + "<span>" + C.escapeHtml(p.location) + "</span></span>"
+    ];
+    if (phone) {
+      contactParts.push(
+        '<a class="r-contact-item" href="tel:' + C.escapeHtml(phone.replace(/[^+\d]/g, "")) + '">' +
+          C.svgIcon("phone", "", 11) +
+          "<span>" + C.escapeHtml(phone) + "</span></a>"
+      );
+    }
+    contactParts.push(
       '<a class="r-contact-item" href="mailto:' + C.escapeHtml(p.email) + '">' + C.svgIcon("mail", "", 11) + "<span>" + C.escapeHtml(p.email) + "</span></a>",
       '<a class="r-contact-item" href="' + C.escapeHtml(p.linkedin) + '" target="_blank" rel="noopener noreferrer">' + C.svgIcon("linkedin", "", 11) + "<span>" + C.escapeHtml(shortUrl(p.linkedin)) + "</span></a>",
       '<a class="r-contact-item" href="' + C.escapeHtml(p.github) + '" target="_blank" rel="noopener noreferrer">' + C.svgIcon("github", "", 11) + "<span>" + C.escapeHtml(shortUrl(p.github)) + "</span></a>",
       '<a class="r-contact-item" href="' + C.escapeHtml(p.website) + '" target="_blank" rel="noopener noreferrer">' + C.svgIcon("globe", "", 11) + "<span>" + C.escapeHtml(shortUrl(p.website)) + "</span></a>"
-    ].join("");
+    );
+    var contactItems = contactParts.join("");
 
     var headerHtml =
       '<header class="r-header">' +
@@ -226,7 +242,14 @@
       "</div>" +
       "</section>";
 
-    var certs = C.visibleItems(content.credentials && content.credentials.certifications);
+    var hiddenCerts = Array.isArray(privateData.hideCertifications)
+      ? privateData.hideCertifications
+      : [];
+    var certs = C.visibleItems(content.credentials && content.credentials.certifications).filter(
+      function (c) {
+        return hiddenCerts.indexOf(c.name) === -1;
+      }
+    );
     var earnedCerts = certs.filter(function (c) { return !c.inProgress; });
     var inProgressCerts = certs.filter(function (c) { return Boolean(c.inProgress); });
 

@@ -21,6 +21,14 @@
 
   <script src="content/config.js" onerror="window.SITE_CONFIG_ERROR='Failed to load content/config.js.'"></script>
   <script src="content/content.js" onerror="window.SITE_CONTENT_ERROR='Failed to load content/content.js.'"></script>
+  <script>
+    (function () {
+      var isLocal = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (isLocal) {
+        document.write('<script src="private/resume-contact.js" onerror="window.SITE_PRIVATE=window.SITE_PRIVATE||{}"><\/script>');
+      }
+    })();
+  </script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/resume.js"></script>
 </body>
