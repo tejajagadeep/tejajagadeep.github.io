@@ -29,14 +29,15 @@
   function fitToOnePage() {
     var sheet = document.getElementById("resume-sheet");
     var contentEl = document.getElementById("resume-content");
-    if (!sheet || !contentEl || global.innerWidth <= 820) return;
+    var isPrint = Boolean(global.matchMedia && global.matchMedia("print").matches);
+    if (!sheet || !contentEl || (global.innerWidth <= 820 && !isPrint)) return;
 
     sheet.style.fontSize = "";
     sheet.style.lineHeight = "";
     contentEl.style.zoom = "";
 
     // Fit inside A4 printable height (297mm - 20mm top/bottom margins = 277mm, buffer for print font metrics)
-    var pxPerMm = sheet.getBoundingClientRect().width / 210;
+    var pxPerMm = contentEl.getBoundingClientRect().width / 190;
     var maxContentHeight = 264 * pxPerMm;
     var size = parseFloat(global.getComputedStyle(sheet).fontSize) * 0.75 || 8.25;
     var lh = 1.28;
@@ -63,6 +64,7 @@
     }
 
     var content = global.SITE_CONTENT;
+    var config = global.SITE_CONFIG || {};
     var p = content.profile;
     var u = content.ui || {};
     var careerStart = p.careerStart;
@@ -262,7 +264,10 @@
           var nameHtml = c.url
             ? '<a class="r-cert-link" href="' + C.escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + C.escapeHtml(c.name) + "</strong></a>"
             : "<strong>" + C.escapeHtml(c.name) + "</strong>";
-          return "<li>" + nameHtml + " &mdash; " + C.escapeHtml(c.issuer) + "</li>";
+          var yearSuffix = config.certYearsToggle && c.year
+            ? " (" + C.escapeHtml(c.year) + ")"
+            : "";
+          return "<li>" + nameHtml + " &mdash; " + C.escapeHtml(c.issuer) + yearSuffix + "</li>";
         })
         .join("") +
       "</ul>" +
@@ -273,7 +278,8 @@
           C.escapeHtml(
             inProgressCerts
               .map(function (c) {
-                return c.name + " (" + c.issuer + ")";
+                var yearPart = config.certYearsToggle && c.year ? ", " + c.year : "";
+                return c.name + " (" + c.issuer + yearPart + ")";
               })
               .join("; ")
           ) +

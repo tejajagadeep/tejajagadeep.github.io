@@ -6,30 +6,106 @@
   if (!app || !C) return;
 
   var TOGGLE_META = {
-    impactToggle: "Impact stats",
-    impactCountUpToggle: "Impact count-up",
-    heroRolesToggle: "Hero aiming-for roles",
-    commandPaletteToggle: "Command menu (Ctrl+K)",
-    copyEmailToggle: "Copy email button",
-    aboutToggle: "About",
-    skillsToggle: "Skills",
-    experienceToggle: "Experience",
-    caseStudiesToggle: "Case studies",
-    caseVisualsToggle: "Case study visuals",
-    writingToggle: "Writing",
-    projectsToggle: "Projects",
-    projectImagesToggle: "Project screenshots",
-    learningLabToggle: "Learning lab",
-    credentialsToggle: "Credentials",
-    certImagesToggle: "Certificate previews",
-    beyondCodeToggle: "Beyond code",
-    contactToggle: "Contact",
-    photoToggle: "Profile photo",
-    socialImageToggle: "Social preview & Person image",
-    cgpaToggle: "Education grades",
-    openToFreelanceToggle: "Open to freelance",
-    ridesToggle: "Motorbike rides",
-    storiesToggle: "Stories"
+    impactToggle: {
+      label: "Impact stats",
+      desc: "Shows the 6-card metrics band below the hero."
+    },
+    impactCountUpToggle: {
+      label: "Impact count-up",
+      desc: "Animates metric numbers counting up on scroll (respects reduced motion)."
+    },
+    heroRolesToggle: {
+      label: "Hero aiming-for roles",
+      desc: "Shows the cycling 'Aiming for >' target-roles line in the hero."
+    },
+    commandPaletteToggle: {
+      label: "Command menu (Ctrl+K)",
+      desc: "Enables the quick-search menu button in the header and Ctrl/Cmd+K shortcut."
+    },
+    copyEmailToggle: {
+      label: "Copy email button",
+      desc: "Shows the Copy email button in Contact and command menu with toast feedback."
+    },
+    aboutToggle: {
+      label: "About",
+      desc: "Shows the About section (bio and core strengths)."
+    },
+    skillsToggle: {
+      label: "Skills",
+      desc: "Shows the grouped Skills section."
+    },
+    experienceToggle: {
+      label: "Experience",
+      desc: "Shows the Experience career timeline and expandable bullets."
+    },
+    caseStudiesToggle: {
+      label: "Case studies",
+      desc: "Shows the architecture deep-dive Case studies section."
+    },
+    caseVisualsToggle: {
+      label: "Case study visuals",
+      desc: "Shows before/after bars and flow diagrams inside each case study."
+    },
+    writingToggle: {
+      label: "Writing",
+      desc: "Shows the Writing articles/notes placeholder section."
+    },
+    projectsToggle: {
+      label: "Projects",
+      desc: "Shows the featured Projects section."
+    },
+    projectImagesToggle: {
+      label: "Project screenshots",
+      desc: "Uses real screenshots with lightbox preview on featured project cards."
+    },
+    learningLabToggle: {
+      label: "Learning lab",
+      desc: "Shows secondary Learning Lab cards inside Projects."
+    },
+    credentialsToggle: {
+      label: "Credentials",
+      desc: "Shows Certifications, Achievements, Education, and Languages."
+    },
+    certImagesToggle: {
+      label: "Certificate previews",
+      desc: "Shows View certificate lightbox buttons when a certificate has an image."
+    },
+    certYearsToggle: {
+      label: "Certification years",
+      desc: "Displays earned years on certifications (site and resume)."
+    },
+    beyondCodeToggle: {
+      label: "Beyond code",
+      desc: "Shows the Beyond code section."
+    },
+    contactToggle: {
+      label: "Contact",
+      desc: "Shows the Contact section and links."
+    },
+    photoToggle: {
+      label: "Profile photo",
+      desc: "Shows your hero portrait photo (falls back to initials when off)."
+    },
+    socialImageToggle: {
+      label: "Social preview & Person image",
+      desc: "Injects og:image, twitter:image, and JSON-LD Person.image meta tags."
+    },
+    cgpaToggle: {
+      label: "Education grades",
+      desc: "Displays academic grades/CGPA on Education entries."
+    },
+    openToFreelanceToggle: {
+      label: "Open to freelance",
+      desc: "Shows the freelance badge in Hero and availability note in Contact."
+    },
+    ridesToggle: {
+      label: "Motorbike rides",
+      desc: "Shows the motorbike rides strip inside Beyond code."
+    },
+    storiesToggle: {
+      label: "Stories",
+      desc: "Shows the personal stories strip inside Beyond code."
+    }
   };
 
   var SKILL_ICONS = {
@@ -777,6 +853,10 @@
             C.svgIcon("external", "cred-link-icon", 13) +
             "</a>"
           : '<span class="cred-name">' + C.escapeHtml(cert.name) + "</span>";
+        var showYear = Boolean(config.certYearsToggle && cert.year);
+        var yearBadge = showYear
+          ? '<span class="badge badge-muted cred-year">' + C.escapeHtml(cert.year) + "</span>"
+          : "";
         var statusBadge = cert.inProgress
           ? '<span class="badge badge-muted"><span class="badge-dot" aria-hidden="true"></span>' +
             C.escapeHtml(uiLabel(content, "certInProgressBadge", "In progress")) +
@@ -788,7 +868,7 @@
             '" data-lightbox-title="' +
             C.escapeHtml(cert.name) +
             '" data-lightbox-caption="' +
-            C.escapeHtml(cert.issuer) +
+            C.escapeHtml(cert.issuer + (showYear ? " (" + cert.year + ")" : "")) +
             '">' +
             C.svgIcon("image", "", 13) +
             "<span>" + C.escapeHtml(uiLabel(content, "certPreviewLabel", "View certificate")) + "</span>" +
@@ -796,7 +876,7 @@
           : "";
         return (
           "<li>" +
-          '<div class="cred-item-head">' + nameNode + statusBadge + "</div>" +
+          '<div class="cred-item-head">' + nameNode + yearBadge + statusBadge + "</div>" +
           '<div class="cred-meta">' + C.escapeHtml(cert.issuer) + "</div>" +
           (certImgBtn ? '<div class="cred-cert-actions">' + certImgBtn + "</div>" : "") +
           "</li>"
@@ -1082,10 +1162,14 @@
     if (!config.switchPanelToggle) return "";
     var rows = Object.keys(TOGGLE_META)
       .map(function (key) {
+        var meta = TOGGLE_META[key];
         var checked = config[key] ? " checked" : "";
         return (
           '<label class="switch-row">' +
-          "<span>" + C.escapeHtml(TOGGLE_META[key]) + "</span>" +
+          '<span class="switch-copy">' +
+          '<span class="switch-label">' + C.escapeHtml(meta.label) + "</span>" +
+          '<span class="switch-desc">' + C.escapeHtml(meta.desc) + "</span>" +
+          "</span>" +
           '<input type="checkbox" data-config-toggle="' + C.escapeHtml(key) + '"' + checked + ">" +
           "</label>"
         );

@@ -5,7 +5,7 @@ window.SITE_CONTENT = {
     eyebrow: "Hi, I am",
     headline: "Backend-Focused Full-Stack Engineer | Java, Spring Boot, Microservices, Angular",
     title: "Senior Software Engineer",
-    employer: "HSBC Technology India",
+    employer: "HSBC Software Development",
     location: "Hyderabad, Telangana, India",
     careerStart: "2021-09",
     photo: "assets/img/profile.jpg",
@@ -54,7 +54,7 @@ window.SITE_CONTENT = {
     title: "About",
     subtitle: "",
     paragraphs: [
-      "I am a Senior Software Engineer at HSBC Technology India with {years}+ years of experience building backend services and full-stack applications for banking. My focus is Java and Spring Boot microservices, especially the parts of a system where performance and reliability matter most.",
+      "I am a Senior Software Engineer at HSBC Software Development with {years}+ years of experience building backend services and full-stack applications for banking. My focus is Java and Spring Boot microservices, especially the parts of a system where performance and reliability matter most.",
       "I like understanding how systems work underneath and how their parts connect. I pick up complex platforms quickly (I learned a 70+ repository platform on my own in two weeks), I enjoy the problems others get stuck on, and I fix root causes rather than symptoms. With experience across Angular front ends, Spring Boot microservices and Power Automate integrations, I can follow a problem through the whole stack.",
       "I take ownership of what I build, and teammates come to me for technical guidance and clear explanations of complex concepts; I have trained 20+ engineers. I decided to become a software engineer at seven and never changed course. Next, I want to grow into a Senior Software Architect who designs complete, high-quality solutions."
     ],
@@ -141,7 +141,7 @@ window.SITE_CONTENT = {
     jobs: [
       {
         role: "Senior Software Engineer",
-        company: "HSBC Technology India",
+        company: "HSBC Software Development",
         city: "Hyderabad",
         start: "2025-07",
         end: "Present",
@@ -466,22 +466,17 @@ window.SITE_CONTENT = {
     subtitle: "Certifications, recognition, and academic background.",
     certifications: [
       {
-        name: "AWS Certified Cloud Practitioner",
-        issuer: "Amazon Web Services",
-        inProgress: false,
-        url: "https://lnkd.in/p/g6--jANn",
-        image: ""
-      },
-      {
         name: "GitHub Copilot (GH-300)",
         issuer: "Microsoft",
+        year: "2026",
         inProgress: false,
-        url: "https://learn.microsoft.com/en-us/users/kollimarlajagadeep-1061/credentials/certification/github-copilot",
+        url: "https://learn.microsoft.com/en-us/users/kollimarlajagadeep-1061/credentials/95bcae6988fbce70",
         image: ""
       },
       {
         name: "White Belt 2025 - Java Spring API - LMS",
         issuer: "Secure Code Warrior",
+        year: "2025",
         inProgress: false,
         url: "https://lnkd.in/p/ghbmUppT",
         image: ""
@@ -489,6 +484,7 @@ window.SITE_CONTENT = {
       {
         name: "Power Apps Developer White Belt Certification",
         issuer: "HSBC",
+        year: "2025",
         inProgress: false,
         url: "https://lnkd.in/p/ggXjDJiG",
         image: ""
@@ -496,13 +492,23 @@ window.SITE_CONTENT = {
       {
         name: "Cognizant GenC Next - FSE1 Accreditation",
         issuer: "Cognizant Technology Solutions",
+        year: "2022",
         inProgress: false,
         url: "",
         image: ""
       },
       {
+        name: "AWS Certified Cloud Practitioner",
+        issuer: "Amazon Web Services",
+        year: "2023",
+        inProgress: false,
+        url: "https://lnkd.in/p/g6--jANn",
+        image: ""
+      },
+      {
         name: "Power Platform Fundamentals (PL-900)",
         issuer: "Microsoft",
+        year: "",
         inProgress: true,
         url: "",
         image: ""
@@ -514,7 +520,7 @@ window.SITE_CONTENT = {
     achievements: [
       {
         title: "Pat on the Back award",
-        detail: "HSBC Technology India, Q1 2026"
+        detail: "HSBC Software Development, Q1 2026"
       },
       {
         title: "Scaler: 1,123 DSA problems solved",
@@ -526,7 +532,7 @@ window.SITE_CONTENT = {
       }
     ],
     resumeAchievements: [
-      "Pat on the Back award, HSBC Technology India (Q1 2026)",
+      "Pat on the Back award, HSBC Software Development (Q1 2026)",
       "Scaler: 1,123 DSA problems solved, ranked 1st in a contest (Oct 2024), 150-day streak"
     ],
     education: [

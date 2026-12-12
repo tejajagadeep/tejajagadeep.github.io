@@ -25,7 +25,7 @@ body {
   background: var(--resume-bg);
   color: var(--resume-text);
   font-family: var(--font-sans);
-  line-height: 1.28;
+  line-height: 1.25;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -112,7 +112,7 @@ a:hover {
   background: var(--resume-paper);
   padding: 10mm;
   box-shadow: 0 12px 35px rgba(15, 23, 42, 0.18);
-  font-size: 8.25pt;
+  font-size: 8.1pt;
 }
 
 .resume-content {
@@ -170,7 +170,7 @@ a:hover {
 
 /* Sections */
 .r-section {
-  margin-bottom: 4pt;
+  margin-bottom: 3.5pt;
 }
 
 .r-section:last-child {
@@ -254,7 +254,7 @@ a:hover {
 }
 
 .r-bullets li {
-  margin-bottom: 0.75pt;
+  margin-bottom: 0.5pt;
 }
 
 /* Two-column sections */
@@ -299,7 +299,7 @@ a:hover {
 }
 
 .r-list-compact li {
-  margin-bottom: 1.5pt;
+  margin-bottom: 1pt;
 }
 
 .r-cert-link {
@@ -405,8 +405,8 @@ a:hover {
     margin: 0;
     padding: 0;
     box-shadow: none;
-    font-size: 8.25pt;
-    line-height: 1.28;
+    font-size: 8.1pt;
+    line-height: 1.25;
   }
 
   .r-header,
