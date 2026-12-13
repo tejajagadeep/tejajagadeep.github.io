@@ -315,7 +315,8 @@
       '<span class="brand-mark" aria-hidden="true">' + C.escapeHtml(profile.initials || C.getInitials(profile.name)) + "</span>" +
       '<span class="brand-name">' + C.escapeHtml(profile.name) + "</span>" +
       "</a>" +
-      '<nav class="nav-desktop" aria-label="Primary navigation">' +
+      '<nav class="nav-desktop" id="nav-desktop" aria-label="Primary navigation">' +
+      '<span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>' +
       navLinks +
       "</nav>" +
       '<div class="header-actions">' +
@@ -379,7 +380,7 @@
       '<div class="hero-glow hero-glow-b"></div>' +
       "</div>" +
       '<div class="container hero-grid">' +
-      "<div>" +
+      '<div class="hero-copy">' +
       '<p class="hero-eyebrow hero-stagger hero-stagger-1">' + C.escapeHtml(profile.eyebrow || "Hi, I am") + "</p>" +
       '<h1 class="hero-title hero-stagger hero-stagger-2">' + C.escapeHtml(profile.name) + "</h1>" +
       '<p class="hero-headline hero-stagger hero-stagger-3">' + C.escapeHtml(profile.headline) + "</p>" +
@@ -407,8 +408,10 @@
       "</div>" +
       "</div>" +
       '<div class="hero-media hero-stagger-media">' +
+      '<div class="hero-media-card card-interactive card-tilt">' +
       '<div class="avatar-ring"><div class="avatar-frame">' + mediaInner + "</div></div>" +
       freelanceBadge +
+      "</div>" +
       "</div>" +
       "</div>" +
       "</section>"
@@ -430,7 +433,7 @@
         .map(function (stat) {
           var rawText = String(stat.value || "").replace(/\{years\}/g, yearsStr);
           return (
-            '<div class="impact-card card-interactive" data-reveal>' +
+            '<div class="impact-card card-interactive card-tilt" data-reveal>' +
             '<div class="impact-value" data-count-target="' + C.escapeHtml(rawText) + '">' +
             C.formatText(stat.value, careerStart) +
             "</div>" +
@@ -516,7 +519,7 @@
       .map(function (group) {
         var iconName = group.icon || SKILL_ICONS[group.name] || "code";
         return (
-          '<article class="card card-interactive" data-reveal>' +
+          '<article class="card card-interactive card-tilt skill-card" data-reveal>' +
           '<div class="skill-group-head">' +
           '<span class="skill-group-icon" aria-hidden="true">' + C.svgIcon(iconName, "", 17) + "</span>" +
           '<h3 class="skill-group-title">' + C.escapeHtml(group.name) + "</h3>" +
@@ -696,7 +699,7 @@
     var cards = articles
       .map(function (art) {
         return (
-          '<a class="card card-interactive writing-card" href="' +
+          '<a class="card card-interactive card-tilt writing-card" href="' +
           C.escapeHtml(art.url || "#") +
           '" target="_blank" rel="noopener noreferrer" data-reveal>' +
           '<div><span class="badge">' + C.escapeHtml(art.platform || "Article") + "</span></div>" +
@@ -775,7 +778,7 @@
         }
 
         return (
-          '<article class="card card-interactive project-card" data-reveal>' +
+          '<article class="card card-interactive card-tilt project-card" data-reveal>' +
           '<div class="project-media"><div class="project-media-grid" aria-hidden="true"></div>' + mediaInner + "</div>" +
           '<div class="project-top">' +
           '<h3 class="project-title">' + C.escapeHtml(item.name) + "</h3>" +
@@ -800,7 +803,7 @@
           .map(function (lab) {
             var href = lab.url || (proj.learningLabBaseUrl || "") + lab.name;
             return (
-              '<a class="card card-interactive lab-card" href="' +
+              '<a class="card card-interactive card-tilt lab-card" href="' +
               C.escapeHtml(href) +
               '" target="_blank" rel="noopener noreferrer" data-reveal>' +
               '<div class="lab-card-head">' +
@@ -935,16 +938,16 @@
 
     var grid =
       '<div class="credentials-grid">' +
-      '<article class="card card-interactive" data-reveal>' +
+      '<article class="card card-interactive cred-card cred-card-certs" data-reveal>' +
       '<h3 class="cred-card-title">' + C.svgIcon("badgeCheck", "", 19) + "<span>" + C.escapeHtml(uiLabel(content, "certificationsTitle", "Certifications")) + "</span></h3>" +
       '<ul class="cred-list">' + certsHtml + "</ul>" +
       certsNoteHtml +
       "</article>" +
-      '<article class="card card-interactive" data-reveal>' +
+      '<article class="card card-interactive cred-card cred-card-ach" data-reveal>' +
       '<h3 class="cred-card-title">' + C.svgIcon("award", "", 19) + "<span>" + C.escapeHtml(uiLabel(content, "achievementsTitle", "Achievements")) + "</span></h3>" +
       '<ul class="cred-list">' + achHtml + "</ul>" +
       "</article>" +
-      '<article class="card card-interactive" data-reveal>' +
+      '<article class="card card-interactive cred-card cred-card-edu" data-reveal>' +
       '<h3 class="cred-card-title">' + C.svgIcon("graduationCap", "", 19) + "<span>" + C.escapeHtml(uiLabel(content, "educationTitle", "Education")) + "</span></h3>" +
       '<ul class="cred-list">' + eduHtml + "</ul>" +
       langsHtml +
@@ -963,7 +966,7 @@
     var hobbyCards = hobbies
       .map(function (h) {
         return (
-          '<article class="card card-interactive" data-reveal>' +
+          '<article class="card card-interactive card-tilt hobby-card" data-reveal>' +
           '<span class="hobby-icon">' + C.svgIcon(h.icon || "sparkles", "", 20) + "</span>" +
           '<h3 class="hobby-title">' + C.escapeHtml(h.title) + "</h3>" +
           '<p class="hobby-desc">' + C.escapeHtml(h.description) + "</p>" +
@@ -1022,7 +1025,7 @@
           stories
             .map(function (story) {
               return (
-                '<a class="card card-interactive writing-card" href="' +
+                '<a class="card card-interactive card-tilt writing-card" href="' +
                 C.escapeHtml(story.url) +
                 '" target="_blank" rel="noopener noreferrer" data-reveal>' +
                 '<div><span class="badge">' + C.escapeHtml(uiLabel(content, "storyBadge", "Wattpad")) + "</span></div>" +
@@ -1056,10 +1059,12 @@
       : "";
 
     var inner =
-      '<div class="contact-box" data-reveal>' +
+      '<div class="contact-box card-interactive" data-reveal>' +
+      '<div class="contact-copy">' +
       '<span class="section-eyebrow" style="margin-bottom:0.65rem;">' + C.escapeHtml(contact.eyebrow || sec.eyebrow) + "</span>" +
       '<h2 class="section-title">' + C.escapeHtml(contact.title || "Let's talk") + "</h2>" +
       '<p class="contact-text">' + C.escapeHtml((contact.text || "") + freelanceSentence) + "</p>" +
+      "</div>" +
       '<div class="contact-actions">' +
       '<a class="btn btn-primary" href="mailto:' + C.escapeHtml(profile.email) + '">' +
       C.svgIcon("mail", "", 17) +
@@ -1661,6 +1666,23 @@
       },
       { passive: true }
     );
+
+    global.addEventListener(
+      "resize",
+      function () {
+        var indicator = document.getElementById("nav-indicator");
+        var activeDesktop = document.querySelector(".nav-desktop .nav-link.active");
+        if (!indicator) return;
+        if (!activeDesktop || !activeDesktop.offsetWidth) {
+          indicator.style.opacity = "0";
+          return;
+        }
+        indicator.style.opacity = "1";
+        indicator.style.width = activeDesktop.offsetWidth + "px";
+        indicator.style.transform = "translateX(" + activeDesktop.offsetLeft + "px)";
+      },
+      { passive: true }
+    );
   }
 
   function animateCountElement(el) {
@@ -1752,14 +1774,30 @@
     }
 
     var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav-target]"));
+    var navIndicator = document.getElementById("nav-indicator");
+
+    function updateNavIndicator(activeLink) {
+      if (!navIndicator) return;
+      if (!activeLink || !activeLink.offsetWidth) {
+        navIndicator.style.opacity = "0";
+        return;
+      }
+      navIndicator.style.opacity = "1";
+      navIndicator.style.width = activeLink.offsetWidth + "px";
+      navIndicator.style.transform = "translateX(" + activeLink.offsetLeft + "px)";
+    }
+
     function setActiveNav(id) {
+      var activeDesktopLink = null;
       navLinks.forEach(function (link) {
         if (link.getAttribute("data-nav-target") === id) {
           link.classList.add("active");
+          if (link.closest(".nav-desktop")) activeDesktopLink = link;
         } else {
           link.classList.remove("active");
         }
       });
+      updateNavIndicator(activeDesktopLink);
     }
 
     if ("IntersectionObserver" in global && sections.length) {
@@ -1799,6 +1837,19 @@
     }
 
     var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+    if (typeof WeakMap === "function") {
+      var groupCounters = new WeakMap();
+      revealEls.forEach(function (el) {
+        var parent = el.parentElement;
+        if (!parent) return;
+        var count = groupCounters.get(parent) || 0;
+        groupCounters.set(parent, count + 1);
+        if (count > 0) {
+          el.style.setProperty("--reveal-delay", Math.min(count * 55, 220) + "ms");
+        }
+      });
+    }
+
     if (!("IntersectionObserver" in global) || reducedMotion) {
       document.documentElement.classList.remove("js-reveal");
       revealEls.forEach(function (el) {
@@ -1817,7 +1868,7 @@
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -2% 0px", threshold: 0.01 }
     );
 
     revealEls.forEach(function (el) {
@@ -1875,13 +1926,44 @@
       });
     });
 
-    // Subtle pointer spotlight on interactive cards
-    if (!prefersReducedMotion()) {
+    // Refined pointer spotlight and gentle 3D tilt on fine pointers
+    var finePointer = Boolean(
+      global.matchMedia && global.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
+    if (!prefersReducedMotion() && finePointer) {
       document.querySelectorAll(".card-interactive").forEach(function (card) {
+        var canTilt = card.classList.contains("card-tilt");
+        var rafPending = false;
+        var lastX = 0;
+        var lastY = 0;
+
         card.addEventListener("pointermove", function (e) {
-          var rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
-          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (rafPending) return;
+          rafPending = true;
+          global.requestAnimationFrame(function () {
+            rafPending = false;
+            var rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var x = lastX - rect.left;
+            var y = lastY - rect.top;
+            card.style.setProperty("--mx", x.toFixed(1) + "px");
+            card.style.setProperty("--my", y.toFixed(1) + "px");
+            if (canTilt) {
+              var nx = (x / rect.width - 0.5) * 2;
+              var ny = (y / rect.height - 0.5) * 2;
+              card.style.setProperty("--tilt-x", (-ny * 1.4).toFixed(2) + "deg");
+              card.style.setProperty("--tilt-y", (nx * 1.4).toFixed(2) + "deg");
+            }
+          });
+        });
+
+        card.addEventListener("pointerleave", function () {
+          if (canTilt) {
+            card.style.setProperty("--tilt-x", "0deg");
+            card.style.setProperty("--tilt-y", "0deg");
+          }
         });
       });
     }

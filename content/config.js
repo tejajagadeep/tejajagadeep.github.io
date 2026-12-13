@@ -24,7 +24,7 @@ window.SITE_CONFIG = {
   // Shows a "View certificate" lightbox preview button on certifications that have an image path set.
   certImagesToggle: true,
   // Shows the earned year next to certifications on both the portfolio site and the printable resume.
-  certYearsToggle: true,
+  certYearsToggle: false,
   // Shows or hides the Beyond code section.
   beyondCodeToggle: true,
   // Shows or hides the Contact section and links.
