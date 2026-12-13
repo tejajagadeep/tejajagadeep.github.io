@@ -121,6 +121,8 @@
     navObserver: null,
     revealObserver: null,
     countObserver: null,
+    waveObserver: null,
+    waveRafId: null,
     countRafIds: [],
     roleTimerId: null,
     toastTimerId: null,
@@ -336,7 +338,6 @@
       navLinks +
       "</nav>" +
       "</div>" +
-      '<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>' +
       "</header>"
     );
   }
@@ -380,6 +381,7 @@
       '<div class="hero-glow hero-glow-b"></div>' +
       "</div>" +
       '<div class="container hero-grid">' +
+      '<div class="card card-interactive hero-copy-card">' +
       '<div class="hero-copy">' +
       '<p class="hero-eyebrow hero-stagger hero-stagger-1">' + C.escapeHtml(profile.eyebrow || "Hi, I am") + "</p>" +
       '<h1 class="hero-title hero-stagger hero-stagger-2">' + C.escapeHtml(profile.name) + "</h1>" +
@@ -407,13 +409,69 @@
       renderSocialLinks(profile) +
       "</div>" +
       "</div>" +
-      '<div class="hero-media hero-stagger-media">' +
+      "</div>" +
+      '<div class="card card-interactive hero-visual-card hero-stagger-media" id="hero-visual-card">' +
+      '<canvas class="bento-wave-canvas" id="hero-wave-canvas" aria-hidden="true"></canvas>' +
+      '<svg class="hero-sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8Z" fill="currentColor"/></svg>' +
+      '<div class="hero-media">' +
       '<div class="avatar-ring"><div class="avatar-frame">' + mediaInner + "</div></div>" +
       freelanceBadge +
       "</div>" +
       "</div>" +
+      "</div>" +
       "</section>"
     );
+  }
+
+  function impactVisualDecor(idx) {
+    if (idx === 0) {
+      return (
+        '<svg class="impact-spark-svg" viewBox="0 0 180 42" fill="none" aria-hidden="true">' +
+        '<path d="M4 34C28 34 38 20 62 24C86 28 102 10 128 14C148 17 160 8 174 5" stroke="url(#bentoWaveGrad)" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M4 34C28 34 38 20 62 24C86 28 102 10 128 14C148 17 160 8 174 5V42H4Z" fill="url(#bentoAreaGrad)" opacity="0.22"/>' +
+        '<circle cx="174" cy="5" r="3" fill="#22D3EE"/>' +
+        '<defs>' +
+        '<linearGradient id="bentoWaveGrad" x1="4" y1="34" x2="174" y2="5" gradientUnits="userSpaceOnUse"><stop stop-color="#818CF8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>' +
+        '<linearGradient id="bentoAreaGrad" x1="89" y1="5" x2="89" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>' +
+        "</defs></svg>"
+      );
+    }
+    if (idx === 1) {
+      return (
+        '<svg class="impact-drop-svg" viewBox="0 0 220 38" fill="none" aria-hidden="true">' +
+        '<path d="M4 10H214" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+        '<path d="M4 10C48 10 74 30 126 31C162 32 188 32 214 32" stroke="url(#bentoDropGrad)" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M4 10C48 10 74 30 126 31C162 32 188 32 214 32V38H4Z" fill="url(#bentoDropFill)" opacity="0.2"/>' +
+        '<circle cx="214" cy="32" r="3" fill="#22D3EE"/>' +
+        '<defs>' +
+        '<linearGradient id="bentoDropGrad" x1="4" y1="10" x2="214" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#818CF8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>' +
+        '<linearGradient id="bentoDropFill" x1="109" y1="10" x2="109" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>' +
+        "</defs></svg>"
+      );
+    }
+    if (idx === 2) {
+      return (
+        '<svg class="impact-ring-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+        '<circle cx="24" cy="24" r="19" stroke="currentColor" stroke-opacity="0.16" stroke-width="4.5"/>' +
+        '<circle cx="24" cy="24" r="19" stroke="url(#bentoRingGrad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="104 120" transform="rotate(-90 24 24)"/>' +
+        '<defs><linearGradient id="bentoRingGrad" x1="5" y1="5" x2="43" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>' +
+        "</svg>"
+      );
+    }
+    if (idx === 5) {
+      return (
+        '<svg class="impact-bars-svg" viewBox="0 0 140 28" fill="none" aria-hidden="true">' +
+        '<rect x="2" y="18" width="12" height="8" rx="3" fill="currentColor" fill-opacity="0.22"/>' +
+        '<rect x="22" y="14" width="12" height="12" rx="3" fill="currentColor" fill-opacity="0.32"/>' +
+        '<rect x="42" y="16" width="12" height="10" rx="3" fill="currentColor" fill-opacity="0.28"/>' +
+        '<rect x="62" y="9" width="12" height="17" rx="3" fill="currentColor" fill-opacity="0.45"/>' +
+        '<rect x="82" y="11" width="12" height="15" rx="3" fill="currentColor" fill-opacity="0.55"/>' +
+        '<rect x="102" y="5" width="12" height="21" rx="3" fill="#818CF8" fill-opacity="0.72"/>' +
+        '<rect x="122" y="2" width="12" height="24" rx="3" fill="#22D3EE" fill-opacity="0.9"/>' +
+        "</svg>"
+      );
+    }
+    return "";
   }
 
   function renderImpact(content, config) {
@@ -428,14 +486,18 @@
       '<div class="container">' +
       '<div class="impact-grid">' +
       stats
-        .map(function (stat) {
+        .map(function (stat, idx) {
           var rawText = String(stat.value || "").replace(/\{years\}/g, yearsStr);
+          var decor = impactVisualDecor(idx);
+          var variantCls = idx === 1 ? " impact-card-featured" : idx === 2 ? " impact-card-ring" : "";
           return (
-            '<div class="impact-card card-interactive card-tilt" data-reveal>' +
+            '<div class="impact-card card-interactive card-tilt' + variantCls + '" data-reveal>' +
+            (idx === 2 ? '<div class="impact-ring-head">' + decor + "</div>" : "") +
             '<div class="impact-value" data-count-target="' + C.escapeHtml(rawText) + '">' +
             C.formatText(stat.value, careerStart) +
             "</div>" +
             '<div class="impact-label">' + C.formatText(stat.label, careerStart) + "</div>" +
+            (idx !== 2 && decor ? '<div class="impact-decor">' + decor + "</div>" : "") +
             "</div>"
           );
         })
@@ -1216,6 +1278,14 @@
       var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
       bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
+
+    if (scrollY < 140) {
+      document.querySelectorAll("[data-nav-target].active").forEach(function (link) {
+        link.classList.remove("active");
+      });
+      var indicator = document.getElementById("nav-indicator");
+      if (indicator) indicator.style.opacity = "0";
+    }
   }
 
   function closeMobileMenu() {
@@ -1874,11 +1944,139 @@
     });
   }
 
+  function initHeroWaveCanvas() {
+    if (state.waveRafId) {
+      global.cancelAnimationFrame(state.waveRafId);
+      state.waveRafId = null;
+    }
+    if (state.waveObserver) {
+      state.waveObserver.disconnect();
+      state.waveObserver = null;
+    }
+
+    var canvas = document.getElementById("hero-wave-canvas");
+    var hostCard = document.getElementById("hero-visual-card");
+    if (!canvas || !hostCard || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var reduced = prefersReducedMotion();
+    var width = 0;
+    var height = 0;
+    var pointerX = 0.5;
+    var pointerY = 0.5;
+    var targetX = 0.5;
+    var targetY = 0.5;
+    var inView = true;
+    var phase = 0;
+
+    function resize() {
+      var rect = hostCard.getBoundingClientRect();
+      width = Math.max(240, Math.round(rect.width));
+      height = Math.max(220, Math.round(rect.height));
+      var dpr = Math.min(global.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    hostCard.addEventListener("pointermove", function (e) {
+      var rect = hostCard.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = (e.clientX - rect.left) / rect.width;
+      targetY = (e.clientY - rect.top) / rect.height;
+    });
+
+    hostCard.addEventListener("pointerleave", function () {
+      targetX = 0.5;
+      targetY = 0.5;
+    });
+
+    function drawFrame() {
+      var isDark = document.documentElement.classList.contains("dark");
+      pointerX += (targetX - pointerX) * 0.06;
+      pointerY += (targetY - pointerY) * 0.06;
+
+      ctx.clearRect(0, 0, width, height);
+
+      var rows = 13;
+      var cols = 30;
+      var baseY = height * 0.72;
+      var tiltShift = (pointerY - 0.5) * 26;
+
+      for (var r = 0; r < rows; r++) {
+        var depth = r / (rows - 1);
+        var spreadY = baseY + (depth - 0.45) * height * 0.46 + tiltShift * (1 - depth);
+        var alphaBase = (0.14 + depth * 0.58) * (isDark ? 1 : 0.72);
+
+        for (var c = 0; c < cols; c++) {
+          var t = c / (cols - 1);
+          var x = -10 + t * (width + 20);
+          var wave =
+            Math.sin(t * 5.2 + phase + r * 0.45 + (pointerX - 0.5) * 2.2) * (14 + depth * 10) +
+            Math.cos(t * 3.1 - phase * 0.75 + r * 0.35) * (8 + depth * 6);
+          var y = spreadY + wave;
+
+          // Violet (129, 140, 248) on left blending cleanly into Cyan (34, 211, 238) on right
+          var mix = Math.min(1, Math.max(0, t * 0.85 + depth * 0.2));
+          var red = Math.round(129 + (34 - 129) * mix);
+          var green = Math.round(140 + (211 - 140) * mix);
+          var blue = Math.round(248 + (238 - 248) * mix);
+          var radius = 0.9 + depth * 1.15;
+
+          ctx.fillStyle = "rgba(" + red + "," + green + "," + blue + "," + alphaBase.toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function loop() {
+      state.waveRafId = null;
+      if (!document.body.contains(canvas)) return;
+      if (inView && !document.hidden) {
+        phase += 0.018;
+        drawFrame();
+        state.waveRafId = global.requestAnimationFrame(loop);
+      }
+    }
+
+    resize();
+    drawFrame();
+
+    if ("ResizeObserver" in global) {
+      var ro = new ResizeObserver(function () {
+        resize();
+        drawFrame();
+      });
+      ro.observe(hostCard);
+    }
+
+    if (reduced) return;
+
+    if ("IntersectionObserver" in global) {
+      state.waveObserver = new IntersectionObserver(
+        function (entries) {
+          inView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (inView && !state.waveRafId) {
+            state.waveRafId = global.requestAnimationFrame(loop);
+          }
+        },
+        { threshold: 0.05 }
+      );
+      state.waveObserver.observe(hostCard);
+    } else {
+      state.waveRafId = global.requestAnimationFrame(loop);
+    }
+  }
+
   function setupInteractions(config, sections, content) {
     C.bindThemeToggle(document.getElementById("theme-toggle"));
     bindGlobalListenersOnce();
     updateScrollDecor();
     setupObservers(sections, config);
+    initHeroWaveCanvas();
 
     // Hero photo fallback to initials
     var heroPhoto = document.getElementById("hero-photo");
@@ -2205,6 +2403,7 @@
       .join("");
 
     app.innerHTML =
+      '<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>' +
       renderHeader(content.profile, sections, content, config) +
       '<main id="main-content">' +
       renderHero(content.profile, config, firstWorkId, content) +
