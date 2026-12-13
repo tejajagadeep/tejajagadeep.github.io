@@ -725,38 +725,7 @@ html.dark .btn-primary {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.hero-media-card {
-  position: relative;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 1rem;
-  padding: 1.55rem 1.5rem;
-  border-radius: calc(var(--radius) + 6px);
-  background: var(--surface-glass);
-  backdrop-filter: blur(var(--blur-glass));
-  -webkit-backdrop-filter: blur(var(--blur-glass));
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-glass), var(--shadow);
-  transition: transform 0.3s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s ease;
-}
-
-.hero-media-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 60%);
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.hero-media-card:hover {
-  border-color: var(--border-glow);
-  box-shadow: var(--shadow-glass), var(--shadow-hover);
 }
 
 .avatar-ring {
@@ -764,13 +733,30 @@ html.dark .btn-primary {
   padding: 5px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--border));
-  box-shadow: 0 16px 40px var(--accent-glow);
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  box-shadow: 0 18px 44px var(--accent-glow), 0 0 0 1px var(--border);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out);
+}
+
+.avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 68%);
+  opacity: 0.7;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
+  pointer-events: none;
 }
 
 .avatar-ring:hover {
-  transform: translateY(-3px) scale(1.015);
-  box-shadow: 0 22px 48px var(--accent-glow);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 24px 54px var(--accent-glow), 0 0 0 1px var(--border-glow);
+}
+
+.avatar-ring:hover::before {
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 .avatar-frame {

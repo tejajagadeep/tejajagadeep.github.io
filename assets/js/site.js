@@ -408,10 +408,8 @@
       "</div>" +
       "</div>" +
       '<div class="hero-media hero-stagger-media">' +
-      '<div class="hero-media-card card-interactive card-tilt">' +
       '<div class="avatar-ring"><div class="avatar-frame">' + mediaInner + "</div></div>" +
       freelanceBadge +
-      "</div>" +
       "</div>" +
       "</div>" +
       "</section>"
