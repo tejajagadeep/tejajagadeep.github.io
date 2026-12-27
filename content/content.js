@@ -362,7 +362,7 @@ window.SITE_CONTENT = {
         ],
         tech: ["Flutter", "Dart", "Material 3"],
         codeUrl: "https://github.com/tejajagadeep/purchase-tracker",
-        apkUrl: "https://drive.google.com/file/d/1ePtXW73okVzHBTizT9K6YciOTg96i9MZ/view?usp=sharing",
+        apkUrl: "https://drive.google.com/file/d/1vhADFM6osNEQ6-aTiv8TbtGVl0Pm3EKH/view?usp=sharing",
         demoUrl: "https://tejajagadeep.github.io/purchase-tracker-web/",
         videoUrl: "",
         resumeInclude: true
@@ -562,7 +562,7 @@ window.SITE_CONTENT = {
 
   beyondCode: {
     title: "Beyond code",
-    subtitle: "Away from the keyboard I keep things simple: good films, the gym and the open road.",
+    subtitle: "Away from the keyboard I keep things simple: good films, the gym, the open road and gaming.",
     hobbies: [
       {
         icon: "film",
@@ -580,9 +580,9 @@ window.SITE_CONTENT = {
         description: "Riding is how I reset."
       },
       {
-        icon: "users",
-        title: "People first",
-        description: "Friendly and approachable, so teammates feel comfortable asking me anything."
+        icon: "gamepad",
+        title: "Gaming",
+        description: "I play a lot of video games to unwind."
       }
     ],
     rides: [],
